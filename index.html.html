@@ -1,0 +1,3498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Year 7 English — The Environment and Me</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Karla:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1a1a;
+  --paper: #f5f1ea;
+  --cream: #fefcf7;
+  --stone: #e2dcd0;
+  --warm-mid: #b8a99a;
+  --terracotta: #b05a3a;
+  --rust: #8c3e20;
+  --forest: #2b4a35;
+  --sage: #5a7d60;
+  --pale-green: #d8e8d2;
+  --gold: #c8922a;
+  --pale-gold: #f4e8d0;
+  --slate: #46556a;
+  --muted: #7a7068;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Karla', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ── TYPOGRAPHY ── */
+h1, h2, h3 { font-family: 'Libre Baskerville', serif; line-height: 1.2; }
+.mono { font-family: 'Courier Prime', monospace; }
+
+/* ── HERO ── */
+.hero {
+  background: #1a3528;
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  position: relative;
+  overflow: hidden;
+}
+
+#hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-texture {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(255,255,255,0.008) 60px, rgba(255,255,255,0.008) 61px),
+    repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(255,255,255,0.008) 60px, rgba(255,255,255,0.008) 61px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hero-accent {
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 55%;
+  height: 100%;
+  background: radial-gradient(ellipse 80% 80% at 100% 100%, rgba(90,125,96,0.18) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 1.25rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(14px);
+  background: rgba(26,53,40,0.75);
+  transition: background 0.3s, padding 0.3s;
+}
+
+nav.scrolled {
+  padding: 0.875rem 3rem;
+  background: rgba(20,40,28,0.92);
+  border-color: rgba(255,255,255,0.06);
+  box-shadow: 0 2px 24px rgba(0,0,0,0.35);
+}
+
+.nav-brand {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.45);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: color 0.2s;
+  position: relative;
+  padding-bottom: 2px;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0; right: 100%;
+  height: 1px;
+  background: var(--gold);
+  transition: right 0.25s ease;
+}
+
+.nav-links a:hover { color: rgba(255,255,255,0.9); }
+.nav-links a:hover::after { right: 0; }
+
+/* ── HERO BODY ── */
+.hero-body {
+  position: relative;
+  z-index: 5;
+  padding: 5rem 3rem 3rem;
+  max-width: 820px;
+  animation: heroFadeUp 1s ease 0.2s both;
+}
+
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-eyebrow {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  animation: heroFadeUp 1s ease 0.4s both;
+}
+
+.hero-title {
+  font-family: 'Libre Baskerville', serif;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1.0;
+  margin-bottom: 1rem;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: rgba(190,220,200,0.9);
+}
+
+.hero-soi {
+  margin-top: 2.5rem;
+  border-left: 2px solid var(--gold);
+  padding-left: 1.25rem;
+  animation: heroFadeUp 1s ease 0.6s both;
+}
+
+.hero-soi-label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.hero-soi-text {
+  font-family: 'Libre Baskerville', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.6;
+}
+
+.hero-footer {
+  position: relative;
+  z-index: 5;
+  padding: 2rem 3rem 3rem;
+  display: flex;
+  gap: 3.5rem;
+  animation: heroFadeUp 1s ease 0.8s both;
+}
+
+.hero-stat { display: flex; flex-direction: column; gap: 0.2rem; }
+
+.hero-stat-label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.28);
+}
+
+.hero-stat-value {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.72);
+  font-weight: 500;
+}
+
+/* ── DIVIDER ── */
+.rule {
+  height: 4px;
+  background: linear-gradient(90deg, var(--terracotta), var(--gold), var(--sage), var(--forest));
+  background-size: 200% 100%;
+  animation: shimmer 4s ease infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 0% 0%; }
+  50%  { background-position: 100% 0%; }
+  100% { background-position: 0% 0%; }
+}
+
+/* ── SECTION WRAPPER ── */
+.section { padding: 5.5rem 3rem; }
+.section-inner { max-width: 1080px; margin: 0 auto; }
+
+.section-label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.section-label::before {
+  content: '';
+  display: block;
+  width: 1.5rem;
+  height: 1px;
+  background: var(--terracotta);
+}
+
+.section-title {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+
+.section-intro {
+  font-size: 0.95rem;
+  color: var(--muted);
+  max-width: 580px;
+  line-height: 1.75;
+  margin-bottom: 2.5rem;
+}
+
+/* ── SOI BAND ── */
+.soi-band {
+  background: var(--forest);
+  padding: 4rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.soi-band::before {
+  content: '';
+  position: absolute;
+  top: -50%; right: -10%;
+  width: 55%;
+  height: 200%;
+  background: radial-gradient(ellipse at center, rgba(90,125,96,0.18) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.soi-band::after {
+  content: '"';
+  position: absolute;
+  font-family: 'Libre Baskerville', serif;
+  font-size: 22rem;
+  color: rgba(255,255,255,0.025);
+  top: -4rem;
+  left: -1rem;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.soi-band-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 4rem;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.soi-band-label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+
+.soi-band-heading {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.35);
+  font-weight: 400;
+}
+
+.soi-band-quote {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.45rem;
+  font-style: italic;
+  color: var(--cream);
+  line-height: 1.55;
+  border-left: 3px solid var(--gold);
+  padding-left: 1.5rem;
+}
+
+.soi-band-sub {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  color: rgba(255,255,255,0.42);
+  line-height: 1.75;
+  padding-left: 1.5rem;
+  border-left: 2px solid rgba(90,125,96,0.25);
+}
+
+/* weeks-grid replaced by carousel */
+
+.week-card {
+  background: var(--cream);
+  border: 1px solid var(--stone);
+  border-radius: 0.875rem;
+  overflow: hidden;
+  transition: box-shadow 0.3s, transform 0.3s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  flex: 0 0 calc(33.333% - 0.84rem);
+  min-width: 0;
+}
+
+.week-card:hover {
+  box-shadow: 0 10px 36px rgba(43,74,53,0.13), 0 2px 8px rgba(0,0,0,0.06);
+  transform: translateY(-4px);
+}
+
+.week-card.assessment-week {
+  border-color: var(--terracotta);
+  border-width: 1.5px;
+  background: #fffaf7;
+}
+
+.week-card-header {
+  padding: 1.375rem 1.375rem 1.125rem;
+  border-bottom: 1px solid var(--stone);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  background: linear-gradient(135deg, var(--cream) 0%, rgba(221,232,210,0.3) 100%);
+}
+
+.week-pill {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--forest);
+  color: rgba(255,255,255,0.85);
+  padding: 0.3rem 0.7rem;
+  border-radius: 2rem;
+  flex-shrink: 0;
+  margin-top: 0.18rem;
+  box-shadow: 0 1px 4px rgba(43,74,53,0.3);
+}
+
+.assessment-week .week-pill {
+  background: var(--terracotta);
+  box-shadow: 0 1px 4px rgba(176,90,58,0.3);
+}
+
+.week-card-title {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.week-card-sub {
+  font-size: 0.77rem;
+  color: var(--muted);
+  margin-top: 0.25rem;
+}
+
+.week-lessons {
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.lesson-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.65rem 0.875rem;
+  border-radius: 0.5rem;
+  background: var(--paper);
+  border: 1px solid transparent;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  font-family: 'Karla', sans-serif;
+  font-size: 0.82rem;
+  color: var(--ink);
+  font-weight: 500;
+  transition: background 0.18s, border-color 0.18s, box-shadow 0.18s;
+}
+
+.lesson-btn:hover {
+  background: var(--pale-green);
+  border-color: rgba(90,125,96,0.4);
+  box-shadow: 0 2px 8px rgba(43,74,53,0.08);
+}
+
+.lesson-btn.portfolio-lesson {
+  border-left: 2.5px solid var(--gold);
+}
+
+.lesson-btn.portfolio-lesson:hover {
+  background: var(--pale-gold);
+  border-color: var(--gold);
+  box-shadow: 0 2px 8px rgba(200,146,42,0.12);
+}
+
+.lesson-num {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.6rem;
+  color: var(--muted);
+  flex-shrink: 0;
+  width: 1.25rem;
+}
+
+.lesson-name { flex: 1; line-height: 1.3; }
+
+.portfolio-tag {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--pale-gold);
+  color: var(--gold);
+  border: 1px solid rgba(200,146,42,0.4);
+  padding: 0.15rem 0.45rem;
+  border-radius: 2rem;
+  flex-shrink: 0;
+}
+
+/* ── MODAL ── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20,30,22,0.72);
+  backdrop-filter: blur(5px);
+  z-index: 200;
+  display: none;
+  overflow-y: auto;
+  padding: 2rem 1rem;
+}
+
+.overlay.open { display: block; }
+
+.modal {
+  background: var(--cream);
+  border-radius: 1rem;
+  max-width: 760px;
+  margin: 0 auto;
+  overflow: hidden;
+  animation: rise 0.3s cubic-bezier(0.22,1,0.36,1);
+  position: relative;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.35), 0 4px 16px rgba(0,0,0,0.2);
+}
+
+@keyframes rise {
+  from { transform: translateY(28px) scale(0.98); opacity: 0; }
+  to   { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.modal-top {
+  background: linear-gradient(135deg, var(--forest) 0%, #1e4535 100%);
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.modal-top::before {
+  content: '';
+  position: absolute;
+  top: -40%; right: -10%;
+  width: 60%;
+  height: 180%;
+  background: radial-gradient(ellipse at center, rgba(90,160,110,0.15) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1.25rem; right: 1.25rem;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.7);
+  width: 2rem; height: 2rem;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Karla', sans-serif;
+  transition: background 0.2s, color 0.2s;
+  z-index: 5;
+}
+
+.modal-close:hover { background: rgba(255,255,255,0.2); color: white; }
+
+.modal-eyebrow {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.modal-title {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1.2;
+  margin-bottom: 0.35rem;
+  position: relative;
+  z-index: 1;
+}
+
+.modal-sub {
+  font-size: 0.875rem;
+  color: rgba(255,255,255,0.48);
+  font-style: italic;
+  position: relative;
+  z-index: 1;
+}
+
+.modal-body {
+  padding: 2rem 2.5rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ── WORD OF THE DAY ── */
+.wotd {
+  background: linear-gradient(135deg, var(--forest) 0%, #1e4535 100%);
+  border-radius: 0.75rem;
+  padding: 1.375rem 1.5rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.25rem;
+  align-items: start;
+  box-shadow: 0 4px 20px rgba(43,74,53,0.25);
+}
+
+.wotd-marker {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  margin-top: 0.25rem;
+}
+
+.wotd-word {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.6rem;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 0.2rem;
+}
+
+.wotd-pos {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.68rem;
+  color: rgba(255,255,255,0.32);
+  margin-bottom: 0.65rem;
+}
+
+.wotd-def {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.65;
+  margin-bottom: 0.5rem;
+}
+
+.wotd-eg {
+  font-size: 0.82rem;
+  font-style: italic;
+  color: rgba(190,220,190,0.68);
+  border-left: 1.5px solid rgba(90,125,96,0.5);
+  padding-left: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.wotd-task {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 0.4rem;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.58);
+  line-height: 1.6;
+}
+
+.wotd-task strong { color: var(--gold); }
+
+/* ── LESSON BLOCKS ── */
+.lesson-block {
+  border: 1px solid var(--stone);
+  border-radius: 0.625rem;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+
+.lesson-block:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+
+.lesson-block-head {
+  background: var(--paper);
+  padding: 0.8rem 1.125rem;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s;
+}
+
+.lesson-block-head:hover { background: var(--stone); }
+
+.lesson-block-head.open {
+  background: var(--ink);
+  color: white;
+}
+
+.block-phase {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  flex-shrink: 0;
+  width: 4.5rem;
+  transition: color 0.15s;
+}
+
+.lesson-block-head.open .block-phase { color: rgba(255,255,255,0.38); }
+
+.block-title {
+  font-weight: 600;
+  font-size: 0.875rem;
+  flex: 1;
+  transition: color 0.15s;
+}
+
+.block-time {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.65rem;
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: color 0.15s;
+}
+
+.lesson-block-head.open .block-time { color: rgba(255,255,255,0.38); }
+
+.chevron {
+  font-size: 0.7rem;
+  color: var(--muted);
+  transition: transform 0.25s ease, color 0.15s;
+  flex-shrink: 0;
+}
+
+.lesson-block-head.open .chevron { transform: rotate(180deg); color: rgba(255,255,255,0.45); }
+
+.lesson-block-body {
+  padding: 1.125rem 1.25rem;
+  display: none;
+  border-top: 1px solid var(--stone);
+  font-size: 0.875rem;
+  line-height: 1.75;
+  color: var(--slate);
+}
+
+.lesson-block-body.open { display: block; }
+.lesson-block-body p { margin-bottom: 0.625rem; }
+.lesson-block-body p:last-child { margin-bottom: 0; }
+.lesson-block-body ul, .lesson-block-body ol { padding-left: 1.25rem; margin-bottom: 0.625rem; }
+.lesson-block-body li { margin-bottom: 0.3rem; }
+
+.task-box {
+  background: var(--paper);
+  border: 1px solid var(--stone);
+  border-left: 3px solid var(--forest);
+  border-radius: 0 0.375rem 0.375rem 0;
+  padding: 0.875rem 1rem;
+  margin: 0.75rem 0;
+  font-size: 0.855rem;
+}
+
+.task-box strong { color: var(--forest); }
+
+.grammar-note {
+  background: linear-gradient(135deg, var(--pale-green) 0%, rgba(221,232,210,0.5) 100%);
+  border-left: 3px solid var(--sage);
+  border-radius: 0 0.5rem 0.5rem 0;
+  padding: 0.875rem 1.125rem;
+  margin: 0.75rem 0;
+  font-size: 0.855rem;
+  color: var(--forest);
+  box-shadow: inset 0 0 0 1px rgba(90,125,96,0.12);
+}
+
+.grammar-note strong { font-weight: 700; }
+
+.debate-box {
+  background: linear-gradient(135deg, var(--forest), #1e3d4a);
+  border-radius: 0.625rem;
+  padding: 1.25rem 1.375rem;
+  color: white;
+  margin: 0.75rem 0;
+  box-shadow: 0 4px 16px rgba(43,74,53,0.25);
+}
+
+.debate-motion {
+  font-family: 'Libre Baskerville', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--cream);
+  border: 1px dashed rgba(255,255,255,0.22);
+  padding: 0.65rem 1rem;
+  border-radius: 0.375rem;
+  margin: 0.5rem 0;
+}
+
+.resource-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--forest);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(90,125,96,0.5);
+  transition: color 0.15s, border-color 0.15s;
+  margin-right: 1rem;
+}
+
+.resource-link:hover { color: var(--terracotta); border-color: var(--terracotta); }
+
+.portfolio-block {
+  background: linear-gradient(135deg, var(--pale-gold) 0%, #f8eedc 100%);
+  border: 1.5px solid rgba(200,146,42,0.4);
+  border-radius: 0.625rem;
+  padding: 1.375rem 1.5rem;
+  box-shadow: 0 2px 12px rgba(200,146,42,0.1);
+}
+
+.portfolio-block-label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.portfolio-block-title {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--rust);
+  margin-bottom: 0.5rem;
+}
+
+.portfolio-block-body {
+  font-size: 0.87rem;
+  color: #5a4020;
+  line-height: 1.75;
+}
+
+.extension-note {
+  background: #eef1fc;
+  border-left: 3px solid #6b80c4;
+  border-radius: 0 0.5rem 0.5rem 0;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.82rem;
+  color: #3a4a7a;
+  margin-top: 0.5rem;
+}
+
+/* ── ASSESSMENT SECTION ── */
+.assessment-panel {
+  background: var(--cream);
+  border: 1.5px solid var(--terracotta);
+  border-radius: 1rem;
+  overflow: hidden;
+  max-width: 680px;
+  box-shadow: 0 4px 24px rgba(176,90,58,0.12);
+}
+
+.assessment-panel-head {
+  background: linear-gradient(135deg, var(--terracotta) 0%, var(--rust) 100%);
+  padding: 1.75rem 2rem;
+}
+
+.assessment-panel-head h3 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.3rem;
+  color: white;
+  margin-bottom: 0.35rem;
+}
+
+.assessment-panel-head p {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.65);
+}
+
+.assessment-panel-body { padding: 1.5rem 2rem; }
+
+.assessment-panel-body p {
+  font-size: 0.9rem;
+  color: var(--slate);
+  line-height: 1.7;
+  margin-bottom: 0.75rem;
+}
+
+.assessment-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--stone);
+}
+
+.meta-cell-label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+
+.meta-cell-value {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ── RESOURCES ── */
+.resources-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.resource-card {
+  background: var(--cream);
+  border: 1px solid var(--stone);
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.375rem;
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  display: block;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.resource-card:hover {
+  border-color: var(--sage);
+  box-shadow: 0 6px 22px rgba(43,74,53,0.1);
+  transform: translateY(-2px);
+}
+
+.resource-card-type {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+.resource-card h4 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--forest);
+  margin-bottom: 0.35rem;
+  line-height: 1.3;
+}
+
+.resource-card p {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ── BOOK / READING CHECKS ── */
+.checks-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.check-card {
+  background: var(--cream);
+  border: 1px solid var(--stone);
+  border-radius: 0.875rem;
+  padding: 2rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.check-card:hover {
+  box-shadow: 0 6px 24px rgba(0,0,0,0.09);
+  transform: translateY(-2px);
+}
+
+.check-card h3 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.1rem;
+  color: var(--ink);
+  margin-bottom: 0.875rem;
+}
+
+.check-card p {
+  font-size: 0.875rem;
+  color: var(--slate);
+  line-height: 1.75;
+  margin-bottom: 0.625rem;
+}
+
+.check-card ul {
+  font-size: 0.855rem;
+  color: var(--slate);
+  padding-left: 1.2rem;
+  line-height: 1.9;
+}
+
+.check-note {
+  margin-top: 1rem;
+  background: linear-gradient(135deg, var(--pale-green), rgba(221,232,210,0.6));
+  border-radius: 0.5rem;
+  padding: 0.875rem 1rem;
+  font-size: 0.83rem;
+  color: var(--forest);
+  line-height: 1.65;
+  box-shadow: inset 0 0 0 1px rgba(90,125,96,0.15);
+}
+
+/* ── HOMEWORK ── */
+.hw-section {
+  background: var(--pale-green);
+  position: relative;
+}
+
+.hw-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.375rem;
+}
+
+.hw-card {
+  background: var(--cream);
+  border-radius: 0.875rem;
+  padding: 1.625rem;
+  border-top: 4px solid var(--forest);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+
+.hw-card:hover {
+  box-shadow: 0 8px 28px rgba(0,0,0,0.1);
+  transform: translateY(-3px);
+}
+
+.hw-card.w2 { border-color: var(--terracotta); }
+.hw-card.w3 { border-color: #2d6a8f; }
+.hw-card.w4 { border-color: var(--gold); }
+.hw-card.w5 { border-color: var(--rust); }
+.hw-card.w6 { border-color: var(--sage); }
+
+.hw-card-week {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+.hw-card h3 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 0.95rem;
+  color: var(--ink);
+  margin-bottom: 0.875rem;
+  line-height: 1.3;
+}
+
+.hw-item {
+  margin-bottom: 0.625rem;
+  padding-bottom: 0.625rem;
+  border-bottom: 1px solid var(--stone);
+}
+
+.hw-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+.hw-item-label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+
+.hw-item-text {
+  font-size: 0.83rem;
+  color: var(--slate);
+  line-height: 1.55;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink);
+  padding: 2.75rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(43,74,53,0.25) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+footer p {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.32);
+  line-height: 1.65;
+  position: relative;
+}
+
+footer .footer-soi {
+  font-family: 'Libre Baskerville', serif;
+  font-style: italic;
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.18);
+  max-width: 400px;
+  text-align: right;
+  position: relative;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 1.25rem 1.5rem; }
+  .nav-links { display: none; }
+  .hero-body, .hero-footer { padding: 2rem 1.5rem; }
+  .section { padding: 3.5rem 1.5rem; }
+  .weeks-grid { grid-template-columns: 1fr 1fr; }
+  .hw-grid { grid-template-columns: 1fr 1fr; }
+  .checks-grid { grid-template-columns: 1fr; }
+  .soi-band-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+  footer { flex-direction: column; gap: 1rem; }
+  footer .footer-soi { text-align: left; }
+}
+
+@media (max-width: 600px) {
+  .weeks-grid, .hw-grid { grid-template-columns: 1fr; }
+  .modal-body { padding: 1.5rem; }
+  .modal-top { padding: 1.75rem; }
+}
+/* ── CAROUSEL ── */
+.carousel-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.carousel-viewport {
+  overflow: hidden;
+  flex: 1;
+  border-radius: 0.75rem;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 1.25rem;
+  transition: transform 0.4s cubic-bezier(0.22,1,0.36,1);
+  will-change: transform;
+}
+
+.carousel-card {
+  flex: 0 0 calc(33.333% - 0.84rem);
+  background: var(--cream);
+  border: 1px solid var(--stone);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  text-decoration: none;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+  min-height: 160px;
+}
+
+.carousel-card:hover {
+  box-shadow: 0 8px 28px rgba(43,74,53,0.12);
+  transform: translateY(-3px);
+  border-color: var(--sage);
+}
+
+.carousel-card-tag {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.carousel-card-title {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--forest);
+  line-height: 1.3;
+}
+
+.carousel-card-desc {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.5;
+  flex: 1;
+}
+
+.carousel-card-link {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--sage);
+  font-weight: 700;
+  margin-top: auto;
+}
+
+.carousel-btn {
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--stone);
+  background: var(--cream);
+  color: var(--forest);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+
+.carousel-btn:hover {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: white;
+  transform: scale(1.08);
+}
+
+.carousel-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+  transform: none;
+}
+
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.carousel-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--stone);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.carousel-dot.active {
+  background: var(--forest);
+  transform: scale(1.3);
+}
+
+@media (max-width: 900px) {
+  .carousel-card { flex: 0 0 calc(50% - 0.63rem); }
+  .week-card { flex: 0 0 calc(50% - 0.63rem); }
+}
+
+@media (max-width: 600px) {
+  .carousel-card { flex: 0 0 100%; }
+  .week-card { flex: 0 0 100%; }
+}
+
+
+/* ── LEADERBOARD ── */
+.leaderboard-shell {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.leaderboard-card {
+  background: var(--cream);
+  border: 1px solid var(--stone);
+  border-radius: 1rem;
+  padding: 2rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.leaderboard-intro {
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.75;
+  margin-top: 0.75rem;
+}
+
+.points-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.point-box {
+  background: linear-gradient(135deg, var(--pale-green) 0%, rgba(216,232,210,0.65) 100%);
+  border-left: 4px solid var(--forest);
+  border-radius: 0.65rem;
+  padding: 1rem 1rem 0.95rem;
+  box-shadow: inset 0 0 0 1px rgba(90,125,96,0.08);
+}
+
+.point-box strong {
+  display: block;
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--forest);
+  margin-bottom: 0.35rem;
+}
+
+.point-box span {
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.leaderboard-toolbar {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.leaderboard-meta {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.leaderboard-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.lb-btn {
+  border: 1px solid var(--stone);
+  background: var(--paper);
+  color: var(--forest);
+  border-radius: 999px;
+  padding: 0.58rem 0.95rem;
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.lb-btn:hover {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: white;
+  transform: translateY(-1px);
+}
+
+.lb-btn.secondary:hover {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+}
+
+.leaderboard-table-wrap {
+  overflow-x: auto;
+}
+
+.leaderboard-table {
+  width: 100%;
+  min-width: 920px;
+  border-collapse: collapse;
+  margin-top: 0.75rem;
+}
+
+.leaderboard-table th {
+  background: var(--forest);
+  color: white;
+  padding: 0.85rem 0.75rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.leaderboard-table td {
+  padding: 0.85rem 0.75rem;
+  border-bottom: 1px solid var(--stone);
+  font-size: 0.85rem;
+  vertical-align: middle;
+}
+
+.leaderboard-table tbody tr:nth-child(even) {
+  background: #faf8f3;
+}
+
+.leaderboard-table tbody tr.top-rank {
+  background: linear-gradient(90deg, rgba(244,232,208,0.95) 0%, rgba(216,232,210,0.55) 100%);
+}
+
+.rank {
+  font-weight: 700;
+  color: var(--forest);
+  white-space: nowrap;
+}
+
+.student-name {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.points-total {
+  font-weight: 700;
+  color: var(--rust);
+}
+
+.quick-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.quick-btn {
+  border: 1px solid rgba(43,74,53,0.18);
+  background: white;
+  color: var(--forest);
+  border-radius: 999px;
+  padding: 0.38rem 0.62rem;
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.62rem;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s, border-color 0.18s;
+}
+
+.quick-btn:hover {
+  background: var(--forest);
+  color: white;
+  border-color: var(--forest);
+}
+
+.quick-btn.undo:hover {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+}
+
+.edit-name {
+  width: 100%;
+  max-width: 150px;
+  border: 1px solid var(--stone);
+  border-radius: 0.45rem;
+  padding: 0.45rem 0.55rem;
+  background: white;
+  color: var(--ink);
+  font-family: 'Karla', sans-serif;
+  font-size: 0.84rem;
+}
+
+.leaderboard-note {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .leaderboard-card {
+    padding: 1.35rem;
+  }
+}
+
+
+.locked .quick-btn,
+.locked .edit-name,
+.locked #reset-leaderboard-btn,
+.locked #randomise-sample-btn {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.locked .edit-name {
+  background: #f3efe7;
+}
+
+.unlock-wrap {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.unlock-status {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+
+/* HERO TOP 3 */
+.hero-top3{
+  display:flex;
+  justify-content:center;
+  gap:1.5rem;
+  flex-wrap:wrap;
+  margin:0.85rem 0 0.4rem;
+  font-size:0.95rem;
+  position:relative;
+  z-index:6;
+}
+
+.hero-top3 span{
+  font-weight:600;
+  color:white;
+  text-shadow:0 0 8px rgba(0,0,0,0.4);
+}
+
+
+/* ── HOMEWORK CHECKLIST ── */
+.homework-checklist-wrap {
+  margin-top: 2rem;
+}
+
+.homework-checklist {
+  background: var(--cream);
+  border: 1px solid var(--stone);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+}
+
+.homework-checklist h3 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 1.08rem;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+}
+
+.homework-checklist p {
+  font-size: 0.84rem;
+  color: var(--slate);
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.hw-checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.85rem;
+}
+
+.hw-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: var(--paper);
+  border: 1px solid var(--stone);
+  border-radius: 0.75rem;
+  padding: 0.85rem 0.95rem;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.hw-check-item:hover {
+  transform: translateY(-1px);
+}
+
+.hw-check-item.done {
+  background: #eef5ef;
+  border-color: rgba(90,125,96,0.35);
+}
+
+.hw-check-item input[type="checkbox"] {
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: 0.1rem;
+  accent-color: var(--forest);
+  flex-shrink: 0;
+}
+
+.hw-check-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+}
+
+.hw-check-week {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--forest);
+}
+
+.hw-check-task {
+  font-size: 0.84rem;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.hw-check-item.done .hw-check-task {
+  text-decoration: line-through;
+  color: #5e6f63;
+}
+
+
+/* ── STUDENT LESSON LOCK ── */
+.lesson-btn {
+  cursor: default;
+}
+.lesson-btn:hover {
+  transform: none;
+}
+
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-texture"></div>
+  <div class="hero-accent"></div>
+
+  <nav>
+    <div class="nav-brand mono">Year 7 English — Ms Di Dio</div>
+    <ul class="nav-links">
+      <li><a href="#unit">Unit</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#lessons">Lessons</a></li>
+      <li><a href="#assessment">Assessment</a></li>
+      <li><a href="#homework">Homework</a></li>
+      <li><a href="#resources">Resources</a></li>
+      <li><a href="#checks">Book Checks</a></li>
+      <li><a href="#reading">Reading</a></li>
+      <li><a href="#leaderboard">Leaderboard</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero-body">
+    <div class="hero-eyebrow">Year 7 English &nbsp;·&nbsp; Term 2 &nbsp;·&nbsp; 2026</div>
+    <h1 class="hero-title">The <em>Environment</em><br>and Me</h1>
+    <div class="hero-top3">
+      <span id="hero-top1">🥇 -</span>
+      <span id="hero-top2">🥈 -</span>
+      <span id="hero-top3">🥉 -</span>
+    </div>
+    <div class="hero-soi">
+      <div class="hero-soi-label">Statement of Inquiry</div>
+      <div class="hero-soi-text">"Creators use genre and style to make connections between globalisation and sustainability."</div>
+    </div>
+  </div>
+
+  <div class="hero-footer">
+    <div class="hero-stat">
+      <span class="hero-stat-label">Duration</span>
+      <span class="hero-stat-value">6 Weeks</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-label">Text Type</span>
+      <span class="hero-stat-value">Persuasive / Multimodal</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-label">Assessment</span>
+      <span class="hero-stat-value">Week 6</span>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- SOI BAND -->
+<section class="soi-band" id="unit">
+  <div class="soi-band-inner reveal">
+    <div>
+      <div class="soi-band-label">Our guiding question</div>
+      <div class="soi-band-heading">Come back to this every lesson.</div>
+    </div>
+    <div>
+      <div class="soi-band-quote">"Creators use genre and style to make connections between globalisation and sustainability."</div>
+      <div class="soi-band-sub">This unit asks you to think about how language does things in the world — how writers and filmmakers persuade audiences to care about the environment, and what choices they make to do that. You will read, watch, discuss, debate, and ultimately produce your own persuasive media text.</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE'RE LEARNING -->
+<section class="section" id="about" style="background:var(--pale-green);">
+  <div class="section-inner">
+    <div class="section-label">01 — What We're Learning</div>
+    <h2 class="section-title">About This Unit</h2>
+    <p class="section-intro">This unit builds four areas of knowledge across six weeks, all connected back to the Statement of Inquiry.</p>
+
+    <div class="carousel-wrap" style="margin-bottom:2.5rem;">
+      <button class="carousel-btn carousel-prev" onclick="aboutCarouselMove(-1)" aria-label="Previous" style="background:white;border-color:var(--sage);">&#8592;</button>
+      <div class="carousel-viewport" id="about-carousel-viewport">
+        <div class="carousel-track" id="about-carousel-track">
+
+          <a class="carousel-card" href="#lessons" style="border-top:3px solid var(--forest);cursor:pointer;">
+            <div class="carousel-card-tag">Focus Area 1</div>
+            <h4 class="carousel-card-title" style="font-size:1rem;">Persuasive Techniques</h4>
+            <p class="carousel-card-desc">Ethos, pathos, logos — the foundation of all persuasive rhetoric. You will learn to identify, analyse, and use these techniques in both language and visual texts.</p>
+          </a>
+
+          <a class="carousel-card" href="#lessons" style="border-top:3px solid var(--terracotta);cursor:pointer;">
+            <div class="carousel-card-tag">Focus Area 2</div>
+            <h4 class="carousel-card-title" style="font-size:1rem;">Climate Justice</h4>
+            <p class="carousel-card-desc">Real issues, real stakes. You will research how countries and companies impact the environment and connect that to the lives of real people.</p>
+          </a>
+
+          <a class="carousel-card" href="#lessons" style="border-top:3px solid #2d6a8f;cursor:pointer;">
+            <div class="carousel-card-tag">Focus Area 3</div>
+            <h4 class="carousel-card-title" style="font-size:1rem;">Multimodal Texts</h4>
+            <p class="carousel-card-desc">Words, images, and sound working together. You will analyse how filmmakers and journalists combine these modes to create persuasive meaning.</p>
+          </a>
+
+          <a class="carousel-card" href="#lessons" style="border-top:3px solid var(--gold);cursor:pointer;">
+            <div class="carousel-card-tag">Focus Area 4</div>
+            <h4 class="carousel-card-title" style="font-size:1rem;">Writing and Speaking</h4>
+            <p class="carousel-card-desc">From quick-writes to scripted journalism. You will practise writing persuasive scripts and speaking them with confidence and appropriate register.</p>
+          </a>
+
+        </div>
+      </div>
+      <button class="carousel-btn carousel-next" onclick="aboutCarouselMove(1)" aria-label="Next" style="background:white;border-color:var(--sage);">&#8594;</button>
+    </div>
+    <div class="carousel-dots" id="about-carousel-dots"></div>
+
+    </div>
+
+
+    <!-- ILLUSTRATION 1 — cosy desk scene -->
+    <div style="display:flex;justify-content:center;margin-top:0.5rem;margin-bottom:-1.5rem;">
+      <svg width="560" height="180" viewBox="0 0 560 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="max-width:100%;">
+
+        <!-- DESK SURFACE -->
+        <rect x="20" y="130" width="520" height="12" rx="4" fill="#c8b89a"/>
+        <rect x="20" y="138" width="520" height="5" rx="2" fill="#b8a88a"/>
+
+        <!-- DESK LEGS -->
+        <rect x="40" y="142" width="10" height="35" rx="3" fill="#b8a88a"/>
+        <rect x="510" y="142" width="10" height="35" rx="3" fill="#b8a88a"/>
+
+        <!-- OPEN NOTEBOOK (centre) -->
+        <rect x="190" y="88" width="180" height="44" rx="4" fill="#fefcf5"/>
+        <rect x="190" y="88" width="90" height="44" rx="4" fill="#f8f4ec"/>
+        <line x1="280" y1="88" x2="280" y2="132" stroke="#d8cfc0" stroke-width="1.5"/>
+        <!-- spine shadow -->
+        <rect x="278" y="88" width="4" height="44" fill="rgba(0,0,0,0.06)"/>
+        <!-- ruled lines left page -->
+        <line x1="200" y1="100" x2="268" y2="100" stroke="#ddd5c5" stroke-width="1"/>
+        <line x1="200" y1="108" x2="268" y2="108" stroke="#ddd5c5" stroke-width="1"/>
+        <line x1="200" y1="116" x2="268" y2="116" stroke="#ddd5c5" stroke-width="1"/>
+        <line x1="200" y1="124" x2="268" y2="124" stroke="#ddd5c5" stroke-width="1"/>
+        <!-- text scribble left page -->
+        <line x1="200" y1="100" x2="248" y2="100" stroke="#9a8878" stroke-width="1.2"/>
+        <line x1="200" y1="108" x2="255" y2="108" stroke="#9a8878" stroke-width="1.2"/>
+        <line x1="200" y1="116" x2="238" y2="116" stroke="#9a8878" stroke-width="1.2"/>
+        <!-- right page -->
+        <line x1="290" y1="100" x2="358" y2="100" stroke="#ddd5c5" stroke-width="1"/>
+        <line x1="290" y1="108" x2="358" y2="108" stroke="#ddd5c5" stroke-width="1"/>
+        <line x1="290" y1="116" x2="358" y2="116" stroke="#ddd5c5" stroke-width="1"/>
+        <line x1="290" y1="124" x2="358" y2="124" stroke="#ddd5c5" stroke-width="1"/>
+        <line x1="290" y1="100" x2="340" y2="100" stroke="#9a8878" stroke-width="1.2"/>
+        <line x1="290" y1="108" x2="350" y2="108" stroke="#9a8878" stroke-width="1.2"/>
+        <line x1="290" y1="116" x2="330" y2="116" stroke="#9a8878" stroke-width="1.2"/>
+
+        <!-- PENCIL (resting on notebook) -->
+        <g transform="rotate(-18, 380, 115)">
+          <rect x="340" y="112" width="80" height="7" rx="1.5" fill="#f0c040"/>
+          <rect x="416" y="112" width="10" height="7" rx="1" fill="#e8a830"/>
+          <polygon points="420,112 420,119 430,115.5" fill="#e8d0a0"/>
+          <polygon points="428,114 428,117 430,115.5" fill="#3a2010"/>
+          <rect x="340" y="112" width="8" height="7" rx="1" fill="#e8e0d0"/>
+          <!-- eraser -->
+          <rect x="332" y="112" width="10" height="7" rx="1.5" fill="#e8a0a0"/>
+        </g>
+
+        <!-- STACK OF BOOKS (left) -->
+        <!-- book 3 (bottom) -->
+        <rect x="60" y="112" width="90" height="14" rx="3" fill="#2b4a35"/>
+        <rect x="60" y="112" width="8" height="14" rx="2" fill="#3a6045"/>
+        <!-- book 2 -->
+        <rect x="63" y="100" width="86" height="13" rx="3" fill="#b05a3a"/>
+        <rect x="63" y="100" width="7" height="13" rx="2" fill="#c8703a"/>
+        <!-- book 1 (top) -->
+        <rect x="66" y="89" width="82" height="12" rx="3" fill="#c8922a"/>
+        <rect x="66" y="89" width="7" height="12" rx="2" fill="#d8a840"/>
+        <!-- page edges -->
+        <rect x="145" y="89" width="3" height="12" fill="#f0ead8"/>
+        <rect x="146" y="100" width="3" height="13" fill="#f0ead8"/>
+        <rect x="147" y="112" width="3" height="14" fill="#f0ead8"/>
+
+        <!-- SMALL PLANT POT (right) -->
+        <!-- pot -->
+        <path d="M430 130 L438 100 L470 100 L478 130 Z" fill="#c8922a"/>
+        <rect x="432" y="98" width="44" height="6" rx="2" fill="#d8a840"/>
+        <!-- soil -->
+        <ellipse cx="454" cy="100" rx="18" ry="4" fill="#4a3020"/>
+        <!-- stem -->
+        <path d="M454 100 Q452 85 448 72" stroke="#4a8060" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M454 100 Q458 80 464 68" stroke="#4a8060" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M454 92 Q446 82 440 76" stroke="#4a8060" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- leaves -->
+        <ellipse cx="447" cy="70" rx="10" ry="6" fill="#3a7050" transform="rotate(-25 447 70)"/>
+        <ellipse cx="465" cy="66" rx="11" ry="6" fill="#4a8862" transform="rotate(20 465 66)"/>
+        <ellipse cx="439" cy="74" rx="8" ry="5" fill="#3a7050" transform="rotate(-40 439 74)"/>
+
+        <!-- COFFEE MUG (far right) -->
+        <rect x="492" y="106" width="36" height="28" rx="5" fill="#f0ead8"/>
+        <rect x="492" y="106" width="36" height="9" rx="5" fill="#d8cfc0"/>
+        <!-- handle -->
+        <path d="M528 114 Q540 114 540 120 Q540 126 528 126" stroke="#d8cfc0" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <!-- liquid inside -->
+        <rect x="496" y="115" width="28" height="4" rx="2" fill="#8c5020" opacity="0.35"/>
+        <!-- steam -->
+        <path d="M503 106 Q501 98 503 90" stroke="#b8a898" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+        <path d="M510 106 Q508 96 510 87" stroke="#b8a898" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.5"/>
+        <path d="M517 106 Q515 98 517 91" stroke="#b8a898" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+
+        <!-- SMALL ERASER -->
+        <rect x="165" y="124" width="20" height="10" rx="2" fill="#f0a0a0"/>
+        <line x1="165" y1="130" x2="185" y2="130" stroke="#e09090" stroke-width="1"/>
+
+        <!-- PAPER CLIPS scattered -->
+        <path d="M390 125 Q392 121 396 121 Q400 121 400 125 Q400 129 396 129 Q394 129 394 127" stroke="#9a9898" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M408 128 Q410 124 414 124 Q418 124 418 128 Q418 132 414 132 Q412 132 412 130" stroke="#9a9898" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+        <!-- SMALL LEAF SPRIGS floating -->
+        <ellipse cx="90" cy="78" rx="7" ry="4" fill="#5a9060" opacity="0.5" transform="rotate(-30 90 78)"/>
+        <ellipse cx="480" cy="80" rx="6" ry="3.5" fill="#3a7050" opacity="0.45" transform="rotate(20 480 80)"/>
+
+      </svg>
+    </div>
+
+  </div>
+</section>
+<section class="section" id="lessons">
+  <div class="section-inner">
+    <div class="section-label">02 — Weekly Lessons</div>
+    <h2 class="section-title">Lesson Plans</h2>
+    <p class="section-intro">Use this page to see the lesson sequence for the term. Full lesson notes are only available in the teacher version. Portfolio Friday lessons are marked in gold.</p>
+
+    <div style="background:rgba(255,255,255,0.72);border:1px solid var(--stone);border-radius:0.85rem;padding:0.95rem 1rem;margin-bottom:1.35rem;color:var(--slate);font-size:0.84rem;line-height:1.65;">
+      <strong style="font-family:'Courier Prime',monospace;font-size:0.64rem;letter-spacing:0.12em;text-transform:uppercase;display:block;margin-bottom:0.3rem;color:var(--forest);">Student Version</strong>
+      Students can view the weekly lesson titles here, but the full lesson plans do not open in this version.
+    </div>
+
+
+    <div class="carousel-wrap" id="lessons-carousel-wrap">
+      <button class="carousel-btn" onclick="lessonsCarouselMove(-1)" aria-label="Previous">&#8592;</button>
+      <div class="carousel-viewport" id="lessons-carousel-viewport">
+        <div class="carousel-track" id="lessons-carousel-track">
+
+      <!-- WEEK 1 -->
+      <div class="week-card">
+        <div class="week-card-header">
+          <span class="week-pill">Week 1</span>
+          <div>
+            <div class="week-card-title">What Is Persuasion?</div>
+            <div class="week-card-sub">Introduction to rhetoric and the unit</div>
+          </div>
+        </div>
+        <div class="week-lessons">
+          <button class="lesson-btn">
+            <span class="lesson-num">1</span>
+            <span class="lesson-name">Informative and Persuasive Texts</span>
+          </button>
+          <button class="lesson-btn">
+            <span class="lesson-num">2</span>
+            <span class="lesson-name">Ethos, Pathos and Logos</span>
+          </button>
+          <button class="lesson-btn">
+            <span class="lesson-num">3</span>
+            <span class="lesson-name">Watching and Analysing Persuasive Speeches</span>
+          </button>
+          <button class="lesson-btn portfolio-lesson">
+            <span class="lesson-num">4</span>
+            <span class="lesson-name">Portfolio Friday — The Language of Persuasion</span>
+            <span class="portfolio-tag">Portfolio</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- WEEK 2 -->
+      <div class="week-card">
+        <div class="week-card-header">
+          <span class="week-pill">Week 2</span>
+          <div>
+            <div class="week-card-title">Persuasive Techniques</div>
+            <div class="week-card-sub">Building the full toolkit</div>
+          </div>
+        </div>
+        <div class="week-lessons">
+          <button class="lesson-btn">
+            <span class="lesson-num">1</span>
+            <span class="lesson-name">Language and Visual Techniques</span>
+          </button>
+          <button class="lesson-btn">
+            <span class="lesson-num">2</span>
+            <span class="lesson-name">Quick-Write Workshop</span>
+          </button>
+          <button class="lesson-btn">
+            <span class="lesson-num">3</span>
+            <span class="lesson-name">Debate — Should Australia do more?</span>
+          </button>
+          <button class="lesson-btn portfolio-lesson">
+            <span class="lesson-num">4</span>
+            <span class="lesson-name">Portfolio Friday — Techniques as Art</span>
+            <span class="portfolio-tag">Portfolio</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- WEEK 3 -->
+      <div class="week-card">
+        <div class="week-card-header">
+          <span class="week-pill">Week 3</span>
+          <div>
+            <div class="week-card-title">The Environment and Climate Justice</div>
+            <div class="week-card-sub">Real texts, real stakes</div>
+          </div>
+        </div>
+        <div class="week-lessons">
+          <button class="lesson-btn">
+            <span class="lesson-num">1</span>
+            <span class="lesson-name">"How to Move a Country" — Reading Fiji</span>
+          </button>
+          <button class="lesson-btn">
+            <span class="lesson-num">2</span>
+            <span class="lesson-name">Using Language — Voice and Tone</span>
+          </button>
+          <button class="lesson-btn">
+            <span class="lesson-num">3</span>
+            <span class="lesson-name">Research Skills and Source Reliability</span>
+          </button>
+          <button class="lesson-btn portfolio-lesson">
+            <span class="lesson-num">4</span>
+            <span class="lesson-name">Portfolio Friday — Climate Justice Map</span>
+            <span class="portfolio-tag">Portfolio</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- WEEK 4 -->
+      <div class="week-card">
+        <div class="week-card-header">
+          <span class="week-pill">Week 4</span>
+          <div>
+            <div class="week-card-title">Persuasive Film Festival</div>
+            <div class="week-card-sub">Multimodal analysis</div>
+          </div>
+        </div>
+        <div class="week-lessons">
+          <button class="lesson-btn">
+            <span class="lesson-num">1</span>
+            <span class="lesson-name">Film Techniques and the Viewer's Guide</span>
+          </button>
+          <button class="lesson-btn">
+            <span class="lesson-num">2</span>
+            <span class="lesson-name">The Persuasive Film Festival</span>
+          </button>
+          <button class="lesson-btn">
+            <span class="lesson-num">3</span>
+            <span class="lesson-name">TEEL Paragraphs and Film Analysis</span>
+          </button>
+          <button class="lesson-btn portfolio-lesson">
+            <span class="lesson-num">4</span>
+            <span class="lesson-name">Portfolio Friday — Revision Gallery Walk</span>
+            <span class="portfolio-tag">Portfolio</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- WEEK 5 -->
+      <div class="week-card">
+        <div class="week-card-header">
+          <span class="week-pill">Week 5</span>
+          <div>
+            <div class="week-card-title">Scripting and Creating</div>
+            <div class="week-card-sub">Writing and visual planning</div>
+          </div>
+        </div>
+        <div class="week-lessons">
+          <button class="lesson-btn">
+            <span class="lesson-num">1</span>
+            <span class="lesson-name">Script Writing Workshop</span>
+          </button>
+          <button class="lesson-btn">
+            <span class="lesson-num">2</span>
+            <span class="lesson-name">Visual Planning and Storyboarding</span>
+          </button>
+          <button class="lesson-btn">
+            <span class="lesson-num">3</span>
+            <span class="lesson-name">Assessment Work Time (In Class)</span>
+          </button>
+          <button class="lesson-btn portfolio-lesson">
+            <span class="lesson-num">4</span>
+            <span class="lesson-name">Portfolio Friday — Letter from the Future</span>
+            <span class="portfolio-tag">Portfolio</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- WEEK 6 -->
+      <div class="week-card assessment-week">
+        <div class="week-card-header">
+          <span class="week-pill">Week 6</span>
+          <div>
+            <div class="week-card-title">Assessment Week</div>
+            <div class="week-card-sub">Rationale writing and submission</div>
+          </div>
+        </div>
+        <div class="week-lessons">
+          <button class="lesson-btn">
+            <span class="lesson-num">1</span>
+            <span class="lesson-name">Assessment Work Time (Final Edits)</span>
+          </button>
+          <button class="lesson-btn">
+            <span class="lesson-num">2</span>
+            <span class="lesson-name">Rationale Writing — In Class</span>
+          </button>
+          <button class="lesson-btn">
+            <span class="lesson-num">3</span>
+            <span class="lesson-name">Submission and Reflection</span>
+          </button>
+          <button class="lesson-btn portfolio-lesson">
+            <span class="lesson-num">4</span>
+            <span class="lesson-name">Portfolio Friday — Letter to Future Year 7s</span>
+            <span class="portfolio-tag">Portfolio</span>
+          </button>
+        </div>
+      </div>
+
+        </div>
+      </div>
+      <button class="carousel-btn" onclick="lessonsCarouselMove(1)" aria-label="Next">&#8594;</button>
+    </div>
+    <div class="carousel-dots" id="lessons-carousel-dots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ASSESSMENT -->
+<!-- ASSESSMENT -->
+<section class="section" id="assessment" style="background:var(--pale-gold);">
+  <div class="section-inner">
+    <div class="section-label">03 — Assessment Task</div>
+    <h2 class="section-title">What You Are Working Towards</h2>
+    <div class="assessment-panel">
+      <div class="assessment-panel-head">
+        <h3>Investigative Multimodal — Persuasive Video</h3>
+      </div>
+      <div class="assessment-panel-body">
+        <div class="assessment-meta" style="grid-template-columns:repeat(3,1fr);padding-top:0;border-top:none;">
+          <div>
+            <div class="meta-cell-label">Format</div>
+            <div class="meta-cell-value">Persuasive Video</div>
+          </div>
+          <div>
+            <div class="meta-cell-label">Submission</div>
+            <div class="meta-cell-value">Term 2, Week 6</div>
+          </div>
+          <div>
+            <div class="meta-cell-label">Conditions</div>
+            <div class="meta-cell-value">Take-home + In-class rationale</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOMEWORK GIF DIVIDER -->
+<div style="background:var(--paper);display:flex;justify-content:center;padding:2rem 1rem 1rem;">
+  <img src="https://y.yarn.co/dd7d3434-8a9f-4284-8f26-6db11f776c83_text.gif" alt="Animated reaction gif" style="max-width:420px;width:100%;border-radius:16px;box-shadow:0 10px 30px rgba(26,58,42,0.12);display:block;" />
+</div>
+
+<!-- HOMEWORK -->
+<section class="section hw-section" id="homework">
+  <div class="section-inner">
+    <div class="section-label">04 — Weekly Homework</div>
+    <h2 class="section-title">Weekly Homework</h2>
+    <p class="section-intro">Your weekly homework covers grammar, vocabulary, spelling, and writing. Complete each task in your workbook and bring it to class.
+    <div style="margin-top:1.2rem;">
+      <a href="year7-homework-booklet.pdf" target="_blank" style="
+        display:inline-block;
+        padding:0.7rem 1.2rem;
+        background:var(--forest);
+        color:white;
+        border-radius:999px;
+        text-decoration:none;
+        font-size:0.8rem;
+        font-family:'Courier Prime', monospace;
+        letter-spacing:0.05em;
+      ">
+        Download Homework PDF
+      </a>
+      <p style="font-size:0.8rem;color:var(--slate);margin-top:0.5rem;">
+        Download the homework PDF, then complete all answers in your workbook.
+      </p>
+    </div>
+    </p>
+    <div style="display:flex;justify-content:center;align-items:flex-end;gap:3rem;padding:1.5rem 0 1rem;">
+      <svg width="110" height="168" viewBox="0 0 110 168" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="55" cy="164" rx="38" ry="4" fill="rgba(0,0,0,0.08)"/>
+        <rect x="10" y="8" width="90" height="152" rx="7" fill="#a07018"/>
+        <rect x="10" y="8" width="16" height="152" rx="6" fill="#c8922a"/>
+        <rect x="84" y="12" width="6" height="144" rx="3" fill="#f0ead8" opacity="0.55"/>
+        <rect x="32" y="36" width="44" height="5" rx="2.5" fill="rgba(255,255,255,0.55)"/>
+        <rect x="38" y="46" width="30" height="4" rx="2" fill="rgba(255,255,255,0.32)"/>
+        <polygon points="55,72 58,82 68,82 60,88 63,98 55,92 47,98 50,88 42,82 52,82" fill="rgba(255,255,255,0.28)"/>
+        <rect x="34" y="112" width="40" height="4" rx="2" fill="rgba(255,255,255,0.2)"/>
+        <rect x="40" y="120" width="28" height="4" rx="2" fill="rgba(255,255,255,0.15)"/>
+      </svg>
+      <svg width="102" height="152" viewBox="0 0 102 152" style="transform:rotate(-5deg);transform-origin:bottom center;" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="51" cy="148" rx="34" ry="4" fill="rgba(0,0,0,0.07)"/>
+        <rect x="9" y="8" width="84" height="136" rx="7" fill="#3a5a40"/>
+        <rect x="9" y="8" width="15" height="136" rx="6" fill="#5a7d60"/>
+        <rect x="78" y="11" width="6" height="130" rx="3" fill="#f0ead8" opacity="0.5"/>
+        <rect x="30" y="30" width="38" height="5" rx="2.5" fill="rgba(255,255,255,0.5)"/>
+        <rect x="36" y="40" width="24" height="4" rx="2" fill="rgba(255,255,255,0.28)"/>
+        <circle cx="51" cy="84" r="5" fill="rgba(200,146,42,0.6)"/>
+        <ellipse cx="51" cy="73" rx="6" ry="10" fill="rgba(200,230,150,0.45)"/>
+        <ellipse cx="62" cy="79" rx="6" ry="10" fill="rgba(180,220,140,0.38)" transform="rotate(60 62 79)"/>
+        <ellipse cx="51" cy="96" rx="6" ry="10" fill="rgba(200,230,150,0.45)" transform="rotate(180 51 96)"/>
+      </svg>
+    </div>
+  </div>
+
+    <div class="homework-checklist-wrap">
+      <div class="homework-checklist">
+        <h3>✅ Homework Checklist</h3>
+        <p>Tick off each week after you have completed the homework in your workbook.</p>
+        <div class="hw-checklist-grid" id="hw-checklist-grid">
+          <label class="hw-check-item"><input type="checkbox" data-hw-check="week1"><span class="hw-check-meta"><span class="hw-check-week">Week 1</span><span class="hw-check-task">Complete your Week 1 homework in your workbook.</span></span></label>
+          <label class="hw-check-item"><input type="checkbox" data-hw-check="week2"><span class="hw-check-meta"><span class="hw-check-week">Week 2</span><span class="hw-check-task">Complete your Week 2 homework in your workbook.</span></span></label>
+          <label class="hw-check-item"><input type="checkbox" data-hw-check="week3"><span class="hw-check-meta"><span class="hw-check-week">Week 3</span><span class="hw-check-task">Complete your Week 3 homework in your workbook.</span></span></label>
+          <label class="hw-check-item"><input type="checkbox" data-hw-check="week4"><span class="hw-check-meta"><span class="hw-check-week">Week 4</span><span class="hw-check-task">Complete your Week 4 homework in your workbook.</span></span></label>
+          <label class="hw-check-item"><input type="checkbox" data-hw-check="week5"><span class="hw-check-meta"><span class="hw-check-week">Week 5</span><span class="hw-check-task">Complete your Week 5 homework in your workbook.</span></span></label>
+          <label class="hw-check-item"><input type="checkbox" data-hw-check="week6"><span class="hw-check-meta"><span class="hw-check-week">Week 6</span><span class="hw-check-task">Complete your Week 6 homework in your workbook.</span></span></label>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section class="section" id="resources">
+  <div class="section-inner">
+    <div class="section-label">05 — Resources</div>
+    <h2 class="section-title">Resources and Links</h2>
+    <div class="carousel-wrap">
+      <button class="carousel-btn carousel-prev" onclick="carouselMove(-1)" aria-label="Previous">&#8592;</button>
+      <div class="carousel-viewport" id="carousel-viewport">
+        <div class="carousel-track" id="carousel-track">
+          <a class="carousel-card" href="https://www.youtube.com/watch?v=-oUfOh_CgHQ" target="_blank">
+            <div class="carousel-card-tag">Video &mdash; Week 1</div>
+            <h4 class="carousel-card-title">Introduction to Ethos, Pathos and Logos</h4>
+            <p class="carousel-card-desc">YouTube overview &mdash; good starting point for the unit.</p>
+            <span class="carousel-card-link">Watch &rarr;</span>
+          </a>
+          <a class="carousel-card" href="https://www.youtube.com/watch?v=xmj1LBJu_Ss" target="_blank">
+            <div class="carousel-card-tag">Speech &mdash; Week 1</div>
+            <h4 class="carousel-card-title">Aaron Beverly &mdash; "An Unbelievable Story"</h4>
+            <p class="carousel-card-desc">Persuasive speech example for analysis in Lesson 1.3.</p>
+            <span class="carousel-card-link">Watch &rarr;</span>
+          </a>
+          <a class="carousel-card" href="https://www.youtube.com/watch?v=vTyLSr_VCcg" target="_blank">
+            <div class="carousel-card-tag">Speech &mdash; Week 1</div>
+            <h4 class="carousel-card-title">DiCaprio &mdash; UN Climate Summit 2014</h4>
+            <p class="carousel-card-desc">Used in Lesson 1.3 for TEEL paragraph analysis task.</p>
+            <span class="carousel-card-link">Watch &rarr;</span>
+          </a>
+          <a class="carousel-card" href="https://www.theguardian.com/environment/2022/nov/08/how-to-move-a-country-fiji-radical-plan-escape-rising-seas-climate-crisis" target="_blank">
+            <div class="carousel-card-tag">Article &mdash; Week 3</div>
+            <h4 class="carousel-card-title">How to Move a Country (The Guardian)</h4>
+            <p class="carousel-card-desc">Anchor text for Week 3. Read the full article before Lesson 3.1.</p>
+            <span class="carousel-card-link">Read &rarr;</span>
+          </a>
+          <a class="carousel-card" href="https://www.un.org/en/global-issues/climate-change" target="_blank">
+            <div class="carousel-card-tag">Research &mdash; Assessment</div>
+            <h4 class="carousel-card-title">UN Climate Change</h4>
+            <p class="carousel-card-desc">Reliable research source for your assessment task.</p>
+            <span class="carousel-card-link">Visit &rarr;</span>
+          </a>
+          <a class="carousel-card" href="https://cgs-act.libguides.com/c.php?g=972732&p=7077537" target="_blank">
+            <div class="carousel-card-tag">Research &mdash; Assessment</div>
+            <h4 class="carousel-card-title">CGS Library Research Page</h4>
+            <p class="carousel-card-desc">Databases, reference generator, and research support from our library.</p>
+            <span class="carousel-card-link">Visit &rarr;</span>
+          </a>
+          <a class="carousel-card" href="https://www.csiro.au/en/news/all/articles/2023/november/food-waste-food-insecurity" target="_blank">
+            <div class="carousel-card-tag">Research &mdash; Assessment</div>
+            <h4 class="carousel-card-title">CSIRO &mdash; Food Waste and Insecurity</h4>
+            <p class="carousel-card-desc">Australian science resource relevant to environmental justice research.</p>
+            <span class="carousel-card-link">Read &rarr;</span>
+          </a>
+          <a class="carousel-card" href="https://www.worldlandtrust.org/get-involved/educational-resources/conservation-videos-for-schools/" target="_blank">
+            <div class="carousel-card-tag">Video &mdash; Assessment</div>
+            <h4 class="carousel-card-title">Conservation Videos for Schools</h4>
+            <p class="carousel-card-desc">World Land Trust &mdash; examples of persuasive environmental film-making.</p>
+            <span class="carousel-card-link">Watch &rarr;</span>
+          </a>
+        </div>
+      </div>
+      <button class="carousel-btn carousel-next" onclick="carouselMove(1)" aria-label="Next">&#8594;</button>
+    </div>
+    <div class="carousel-dots" id="carousel-dots"></div>
+  </div>
+</section>
+
+<!-- NATURE ILLUSTRATION DIVIDER -->
+<div style="background:#0e1e14;overflow:hidden;line-height:0;position:relative;">
+  <canvas id="nature-canvas" style="display:block;width:100%;height:220px;"></canvas>
+</div>
+
+<!-- BOOK AND READING CHECKS -->
+<section class="section" id="checks" style="background:var(--pale-green);">
+  <div class="section-inner">
+    <div class="section-label">06 &mdash; Checks</div>
+    <h2 class="section-title">Book Check</h2>
+    <p class="section-intro">Book checks happen unannounced. Keep your book in order.</p>
+    <div style="max-width:560px;">
+      <div class="check-card">
+        <h3>What to Have in Order</h3>
+        <p>The following should be present and up to date at any point in the unit:</p>
+        <ul>
+          <li>Date at the top of every lesson</li>
+          <li>Word of the Day: the word, its part of speech, the definition, and a sentence of your own</li>
+          <li>All class tasks attempted in full sentences</li>
+          <li>Any notes, diagrams, or annotations from activities</li>
+          <li>Homework tasks completed and dated</li>
+          <li>Evidence of thinking &mdash; questions you had, things you noticed, your own responses</li>
+        </ul>
+        <div class="check-note">A book check is not about neatness alone. It is about whether you were genuinely present and engaged in the learning.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECOMMENDED READING -->
+<section class="section" id="reading" style="background:#1a2e20;padding-bottom:4rem;position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;pointer-events:none;z-index:0;opacity:0.28;" aria-hidden="true">
+    <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="leafpat" x="0" y="0" width="120" height="120" patternUnits="userSpaceOnUse">
+          <ellipse cx="20" cy="18" rx="14" ry="8" fill="#5a9870" transform="rotate(-30 20 18)"/>
+          <line x1="20" y1="10" x2="20" y2="26" stroke="#3a7050" stroke-width="1" opacity="0.6"/>
+          <ellipse cx="70" cy="10" rx="12" ry="7" fill="#4a8060" transform="rotate(20 70 10)"/>
+          <ellipse cx="100" cy="55" rx="15" ry="8" fill="#3a7050" transform="rotate(-15 100 55)"/>
+          <ellipse cx="15" cy="80" rx="11" ry="6" fill="#5a9870" transform="rotate(40 15 80)"/>
+          <ellipse cx="55" cy="65" rx="13" ry="7" fill="#4a8862" transform="rotate(-25 55 65)"/>
+          <ellipse cx="90" cy="100" rx="12" ry="6" fill="#3a7050" transform="rotate(35 90 100)"/>
+          <ellipse cx="40" cy="105" rx="10" ry="5.5" fill="#56966e" transform="rotate(-10 40 105)"/>
+          <ellipse cx="110" cy="30" rx="9" ry="5" fill="#4a8060" transform="rotate(50 110 30)"/>
+          <path d="M20 26 Q35 45 55 58" stroke="#3a7050" stroke-width="1" fill="none" opacity="0.4"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#leafpat)"/>
+    </svg>
+  </div>
+  <div style="position:relative;z-index:1;">
+  <div class="section-inner">
+    <div style="display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:end;margin-bottom:3.5rem;">
+      <div>
+        <div style="font-family:'Courier Prime',monospace;font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:0.875rem;">07 &mdash; Recommended Reading</div>
+        <h2 style="font-family:'Libre Baskerville',serif;font-size:2rem;font-weight:700;color:var(--cream);margin-bottom:1.25rem;">Read Widely.<br>Think Deeply.</h2>
+        <div style="background:linear-gradient(135deg,#3a6045 0%,#2b4a35 100%);border-radius:0.75rem;padding:1.375rem 1.5rem;margin:0 0 1.25rem;position:relative;overflow:hidden;">
+          <div style="position:absolute;top:-1rem;left:-0.5rem;font-family:'Libre Baskerville',serif;font-size:6rem;color:rgba(255,255,255,0.06);line-height:1;pointer-events:none;user-select:none;">"</div>
+          <p style="font-family:'Libre Baskerville',serif;font-style:italic;font-size:1.05rem;color:var(--cream);line-height:1.7;margin-bottom:0.625rem;position:relative;">"The more that you read, the more things you will know. The more that you learn, the more places you'll go."</p>
+          <cite style="font-family:'Courier Prime',monospace;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:#a8c8a0;opacity:0.85;">&mdash; Dr. Seuss</cite>
+        </div>
+        <p style="font-size:0.875rem;color:rgba(255,255,255,0.38);line-height:1.8;max-width:520px;">None of the books below are required. All of them are worth your time.</p>
+      </div>
+      <div style="flex-shrink:0;">
+        <canvas id="reader-canvas" width="220" height="250" style="display:block;"></canvas>
+      </div>
+    </div>
+
+    <div style="font-family:'Courier Prime',monospace;font-size:0.65rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--sage);margin-bottom:1rem;">Connected to this unit</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1.25rem;margin-bottom:3.5rem;">
+      <div style="background:#1e2e22;border:1px solid #2a3e2e;border-radius:0.5rem;overflow:hidden;">
+        <div style="height:4px;background:linear-gradient(90deg,#4a9060,#3a7a50);"></div>
+        <div style="padding:1.375rem;">
+          <div style="font-family:'Courier Prime',monospace;font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--sage);margin-bottom:0.75rem;">Non-Fiction</div>
+          <h4 style="font-family:'Libre Baskerville',serif;font-size:0.95rem;font-weight:700;color:var(--cream);margin-bottom:0.25rem;line-height:1.3;">The Uninhabitable Earth</h4>
+          <p style="font-family:'Courier Prime',monospace;font-size:0.65rem;color:var(--muted);margin-bottom:0.75rem;">David Wallace-Wells</p>
+          <p style="font-size:0.82rem;color:rgba(255,255,255,0.45);line-height:1.6;">A clear-eyed, urgent account of what climate change will mean for human life. Persuasive writing at its most unsettling.</p>
+        </div>
+      </div>
+      <div style="background:#1e2e22;border:1px solid #2a3e2e;border-radius:0.5rem;overflow:hidden;">
+        <div style="height:4px;background:linear-gradient(90deg,#c8922a,#b07820);"></div>
+        <div style="padding:1.375rem;">
+          <div style="font-family:'Courier Prime',monospace;font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem;">Fiction</div>
+          <h4 style="font-family:'Libre Baskerville',serif;font-size:0.95rem;font-weight:700;color:var(--cream);margin-bottom:0.25rem;line-height:1.3;">Flight</h4>
+          <p style="font-family:'Courier Prime',monospace;font-size:0.65rem;color:var(--muted);margin-bottom:0.75rem;">Sherman Alexie</p>
+          <p style="font-size:0.82rem;color:rgba(255,255,255,0.45);line-height:1.6;">A short, powerful novel about identity and what it means to inhabit someone else's perspective. A masterclass in voice.</p>
+        </div>
+      </div>
+      <div style="background:#1e2e22;border:1px solid #2a3e2e;border-radius:0.5rem;overflow:hidden;">
+        <div style="height:4px;background:linear-gradient(90deg,#b05a3a,#8c3e20);"></div>
+        <div style="padding:1.375rem;">
+          <div style="font-family:'Courier Prime',monospace;font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--terracotta);margin-bottom:0.75rem;">Non-Fiction</div>
+          <h4 style="font-family:'Libre Baskerville',serif;font-size:0.95rem;font-weight:700;color:var(--cream);margin-bottom:0.25rem;line-height:1.3;">No One Is Too Small to Make a Difference</h4>
+          <p style="font-family:'Courier Prime',monospace;font-size:0.65rem;color:var(--muted);margin-bottom:0.75rem;">Greta Thunberg</p>
+          <p style="font-size:0.82rem;color:rgba(255,255,255,0.45);line-height:1.6;">Speeches that changed the world's conversation on climate. Study each one as a piece of persuasive rhetoric.</p>
+        </div>
+      </div>
+      <div style="background:#1e2e22;border:1px solid #2a3e2e;border-radius:0.5rem;overflow:hidden;">
+        <div style="height:4px;background:linear-gradient(90deg,#2d6a8f,#1e4a6a);"></div>
+        <div style="padding:1.375rem;">
+          <div style="font-family:'Courier Prime',monospace;font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;color:#6aabce;margin-bottom:0.75rem;">Fiction</div>
+          <h4 style="font-family:'Libre Baskerville',serif;font-size:0.95rem;font-weight:700;color:var(--cream);margin-bottom:0.25rem;line-height:1.3;">The Whale Rider</h4>
+          <p style="font-family:'Courier Prime',monospace;font-size:0.65rem;color:var(--muted);margin-bottom:0.75rem;">Witi Ihimaera</p>
+          <p style="font-size:0.82rem;color:rgba(255,255,255,0.45);line-height:1.6;">A New Zealand novel about belonging and the relationship between people and the natural world.</p>
+        </div>
+      </div>
+      <div style="background:#1e2e22;border:1px solid #2a3e2e;border-radius:0.5rem;overflow:hidden;">
+        <div style="height:4px;background:linear-gradient(90deg,#5a7d60,#3a5a40);"></div>
+        <div style="padding:1.375rem;">
+          <div style="font-family:'Courier Prime',monospace;font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--sage);margin-bottom:0.75rem;">Non-Fiction</div>
+          <h4 style="font-family:'Libre Baskerville',serif;font-size:0.95rem;font-weight:700;color:var(--cream);margin-bottom:0.25rem;line-height:1.3;">Braiding Sweetgrass</h4>
+          <p style="font-family:'Courier Prime',monospace;font-size:0.65rem;color:var(--muted);margin-bottom:0.75rem;">Robin Wall Kimmerer</p>
+          <p style="font-size:0.82rem;color:rgba(255,255,255,0.45);line-height:1.6;">A botanist weaves Indigenous and scientific knowledge together. Beautiful, unusual, and genuinely unlike anything else.</p>
+        </div>
+      </div>
+      <div style="background:#1e2e22;border:1px solid #2a3e2e;border-radius:0.5rem;overflow:hidden;">
+        <div style="height:4px;background:linear-gradient(90deg,#8c6a20,#6a4e10);"></div>
+        <div style="padding:1.375rem;">
+          <div style="font-family:'Courier Prime',monospace;font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;color:#c8a040;margin-bottom:0.75rem;">Fiction</div>
+          <h4 style="font-family:'Libre Baskerville',serif;font-size:0.95rem;font-weight:700;color:var(--cream);margin-bottom:0.25rem;line-height:1.3;">Orbiting Jupiter</h4>
+          <p style="font-family:'Courier Prime',monospace;font-size:0.65rem;color:var(--muted);margin-bottom:0.75rem;">Gary D. Schmidt</p>
+          <p style="font-size:0.82rem;color:rgba(255,255,255,0.45);line-height:1.6;">A short, quietly devastating novel about injustice. Every sentence does exactly what it needs to.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:2.5rem;background:#2a1a10;border-radius:1rem;padding:2.5rem;">
+      <div style="font-family:'Courier Prime',monospace;font-size:0.65rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--rust);margin-bottom:0.5rem;">Just for fun</div>
+      <p style="font-size:0.875rem;color:var(--muted);margin-bottom:1.5rem;max-width:520px;">Great Year 7 reads &mdash; no connection to the unit required.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:1rem;">
+        <div style="background:#331e12;border:1px solid #4a2e1a;border-radius:0.5rem;padding:1.125rem;"><h4 style="font-family:'Libre Baskerville',serif;font-size:0.88rem;font-weight:700;color:var(--forest);margin-bottom:0.2rem;line-height:1.3;">Wonder</h4><p style="font-family:'Courier Prime',monospace;font-size:0.6rem;color:var(--muted);margin-bottom:0.5rem;">R.J. Palacio</p><p style="font-size:0.78rem;color:var(--slate);line-height:1.55;">About belonging, difference, and what kindness actually costs.</p></div>
+        <div style="background:#331e12;border:1px solid #4a2e1a;border-radius:0.5rem;padding:1.125rem;"><h4 style="font-family:'Libre Baskerville',serif;font-size:0.88rem;font-weight:700;color:var(--forest);margin-bottom:0.2rem;line-height:1.3;">The Hitchhiker's Guide to the Galaxy</h4><p style="font-family:'Courier Prime',monospace;font-size:0.6rem;color:var(--muted);margin-bottom:0.5rem;">Douglas Adams</p><p style="font-size:0.78rem;color:var(--slate);line-height:1.55;">Absurd, hilarious, and quietly brilliant.</p></div>
+        <div style="background:#331e12;border:1px solid #4a2e1a;border-radius:0.5rem;padding:1.125rem;"><h4 style="font-family:'Libre Baskerville',serif;font-size:0.88rem;font-weight:700;color:var(--forest);margin-bottom:0.2rem;line-height:1.3;">The House on Mango Street</h4><p style="font-family:'Courier Prime',monospace;font-size:0.6rem;color:var(--muted);margin-bottom:0.5rem;">Sandra Cisneros</p><p style="font-size:0.78rem;color:var(--slate);line-height:1.55;">Short, poetic vignettes about growing up. Deceptively simple and enormously good.</p></div>
+        <div style="background:#331e12;border:1px solid #4a2e1a;border-radius:0.5rem;padding:1.125rem;"><h4 style="font-family:'Libre Baskerville',serif;font-size:0.88rem;font-weight:700;color:var(--forest);margin-bottom:0.2rem;line-height:1.3;">Holes</h4><p style="font-family:'Courier Prime',monospace;font-size:0.6rem;color:var(--muted);margin-bottom:0.5rem;">Louis Sachar</p><p style="font-size:0.78rem;color:var(--slate);line-height:1.55;">Three storylines weaving into one perfect ending.</p></div>
+        <div style="background:#331e12;border:1px solid #4a2e1a;border-radius:0.5rem;padding:1.125rem;"><h4 style="font-family:'Libre Baskerville',serif;font-size:0.88rem;font-weight:700;color:var(--forest);margin-bottom:0.2rem;line-height:1.3;">A Long Walk to Water</h4><p style="font-family:'Courier Prime',monospace;font-size:0.6rem;color:var(--muted);margin-bottom:0.5rem;">Linda Sue Park</p><p style="font-size:0.78rem;color:var(--slate);line-height:1.55;">Based on a true story. Short, powerful, impossible to put down.</p></div>
+        <div style="background:#331e12;border:1px solid #4a2e1a;border-radius:0.5rem;padding:1.125rem;"><h4 style="font-family:'Libre Baskerville',serif;font-size:0.88rem;font-weight:700;color:var(--forest);margin-bottom:0.2rem;line-height:1.3;">The Giver</h4><p style="font-family:'Courier Prime',monospace;font-size:0.6rem;color:var(--muted);margin-bottom:0.5rem;">Lois Lowry</p><p style="font-size:0.78rem;color:var(--slate);line-height:1.55;">A perfect dystopia. Finish it in a sitting, think about it for weeks.</p></div>
+        <div style="background:#331e12;border:1px solid #4a2e1a;border-radius:0.5rem;padding:1.125rem;"><h4 style="font-family:'Libre Baskerville',serif;font-size:0.88rem;font-weight:700;color:var(--forest);margin-bottom:0.2rem;line-height:1.3;">Hatchet</h4><p style="font-family:'Courier Prime',monospace;font-size:0.6rem;color:var(--muted);margin-bottom:0.5rem;">Gary Paulsen</p><p style="font-size:0.78rem;color:var(--slate);line-height:1.55;">One of the great survival stories &mdash; tense, honest, beautiful on nature.</p></div>
+        <div style="background:#331e12;border:1px solid #4a2e1a;border-radius:0.5rem;padding:1.125rem;"><h4 style="font-family:'Libre Baskerville',serif;font-size:0.88rem;font-weight:700;color:var(--forest);margin-bottom:0.2rem;line-height:1.3;">The Boy in the Striped Pyjamas</h4><p style="font-family:'Courier Prime',monospace;font-size:0.6rem;color:var(--muted);margin-bottom:0.5rem;">John Boyne</p><p style="font-size:0.78rem;color:var(--slate);line-height:1.55;">History made newly visible through an unforgettable perspective.</p></div>
+      </div>
+    </div>
+
+    <div style="margin-top:2.5rem;padding:1.25rem 1.5rem;background:rgba(10,20,14,0.6);border:1px solid #2a3028;border-radius:0.5rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;">
+      <p style="font-size:0.875rem;color:rgba(255,255,255,0.45);line-height:1.6;margin:0;">For more book recommendations and to find any of these books, visit the <strong style="color:rgba(255,255,255,0.7);">CGS Library</strong>.</p>
+      <a href="https://cgs-act.libguides.com/c.php?g=972732&p=7077537" target="_blank" style="font-family:'Courier Prime',monospace;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--sage);text-decoration:none;border-bottom:1px solid var(--sage);padding-bottom:1px;white-space:nowrap;flex-shrink:0;">Visit CGS Library &rarr;</a>
+    </div>
+
+    <div style="margin-top:2.5rem;background:linear-gradient(135deg,#8c3e20 0%,#6a2e10 100%);border-radius:0.75rem;padding:1.5rem 1.75rem;position:relative;overflow:hidden;">
+      <div style="position:absolute;top:-1rem;right:1rem;font-family:'Libre Baskerville',serif;font-size:7rem;color:rgba(255,255,255,0.05);line-height:1;pointer-events:none;user-select:none;">"</div>
+      <p style="font-family:'Libre Baskerville',serif;font-style:italic;font-size:1.05rem;color:var(--cream);line-height:1.7;margin-bottom:0.625rem;position:relative;">"Not all those who wander are lost."</p>
+      <cite style="font-family:'Courier Prime',monospace;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,200,160,0.75);">&mdash; J.R.R. Tolkien &nbsp;&middot;&nbsp; pick up a book and go somewhere new</cite>
+    </div>
+
+  </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+<footer>
+  <p>Year 7 English &nbsp;&middot;&nbsp; Ms Di Dio &nbsp;&middot;&nbsp; Term 2, 2026</p>
+  <p class="footer-soi">"Creators use genre and style to make connections between globalisation and sustainability."</p>
+</footer>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" onclick="close_overlay(event)">
+  <div class="modal" id="modal">
+    <div class="modal-top">
+      <div class="modal-eyebrow" id="m-eyebrow"></div>
+      <div class="modal-title" id="m-title"></div>
+      <div class="modal-sub" id="m-sub"></div>
+      <button class="modal-close" onclick="close_modal()">&#x2715;</button>
+    </div>
+    <div class="modal-body" id="m-body"></div>
+  </div>
+</div>
+
+<script>
+// ── ALL CAROUSELS ──
+function makeCarousel(trackId, dotsId, prevFn, nextFn, cardSelector) {
+  const track = document.getElementById(trackId);
+  const dotsEl = document.getElementById(dotsId);
+  if (!track) return;
+  const cards = track.querySelectorAll(cardSelector || '.carousel-card');
+  const total = cards.length;
+  let current = 0;
+  function pv() { return window.innerWidth <= 600 ? 1 : window.innerWidth <= 900 ? 2 : 3; }
+  let perView = pv();
+  const maxIdx = () => total - perView;
+  if (dotsEl) {
+    for (let i = 0; i <= maxIdx(); i++) {
+      const d = document.createElement('button');
+      d.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+      d.addEventListener('click', () => goTo(i));
+      dotsEl.appendChild(d);
+    }
+  }
+  function goTo(idx) {
+    perView = pv();
+    current = Math.max(0, Math.min(idx, total - perView));
+    const gap = 24;
+    const cardW = cards[0].offsetWidth + gap;
+    track.style.transform = `translateX(-${current * cardW}px)`;
+    if (dotsEl) dotsEl.querySelectorAll('.carousel-dot').forEach((d, i) => d.classList.toggle('active', i === current));
+    track.parentElement.parentElement.querySelectorAll('.carousel-btn').forEach((b, i) => {
+      if (i === 0) b.disabled = current === 0;
+      if (i === 1) b.disabled = current >= total - perView;
+    });
+  }
+  window.addEventListener('resize', () => goTo(Math.min(current, total - pv())), { passive: true });
+  return { move: (dir) => goTo(current + dir), goTo };
+}
+
+const resourcesC = makeCarousel('carousel-track', 'carousel-dots');
+window.carouselMove = (d) => resourcesC && resourcesC.move(d);
+
+const aboutC = makeCarousel('about-carousel-track', 'about-carousel-dots');
+window.aboutCarouselMove = (d) => aboutC && aboutC.move(d);
+
+const lessonsC = makeCarousel('lessons-carousel-track', 'lessons-carousel-dots', null, null, '.week-card');
+window.lessonsCarouselMove = (d) => lessonsC && lessonsC.move(d);
+
+// ── LESSON DATA ──
+const LESSONS = {
+  w1l1: {
+    eyebrow:'Week 1 · Lesson 1 · 50 minutes',title:'Informative and Persuasive Texts',sub:'Establishing the unit, the Statement of Inquiry, and the difference between informing and persuading',
+    wotd:{word:'Rhetoric',pos:'noun',def:'The art of effective or persuasive speaking or writing.',eg:'"The politician\'s rhetoric was carefully designed to make the audience feel that change was inevitable."',task:'Write the word and definition. Write one sentence using "rhetoric" correctly — make it specific rather than vague.'},
+    blocks:[
+      {phase:'Intro',title:'Setting up the unit — 5 min',body:`<p>Open with the question on the board: <em>What is the study of English actually about?</em> Two minutes to write, then brief whole-class responses.</p><p>Introduce the Statement of Inquiry. Write it on the board and leave it there: <strong>"Creators use genre and style to make connections between globalisation and sustainability."</strong></p>`},
+      {phase:'Direct',title:'Informative vs Persuasive — 15 min',body:`<p>Work through text types: commercials, news stories, magazine articles, advertising, documentaries. For each: is it informative, persuasive, or both?</p><p>Key idea: informative texts aim to tell. Persuasive texts aim to change something — a belief, a behaviour, an emotion.</p><div class="grammar-note"><strong>Grammar focus:</strong> Modal verbs. Persuasive texts use "must," "should," "will," "need to" — verbs that express necessity. Informative texts use "is," "shows," "suggests." Listen for this difference.</div>`},
+      {phase:'Task',title:'Mini-speech — 15 min',body:`<p>Students choose a topic and prepare a 60–90 second persuasive speech (notes only):</p><ul><li>A food that should be sold in the canteen</li><li>A subject that should be offered in Year 7</li><li>A sport or co-curricular activity CGS should offer</li></ul><div class="task-box"><strong>In your book:</strong> Write two things the most effective speaker did that you want to remember for your own writing.</div>`},
+      {phase:'Close',title:'Exit task — 5 min',body:`<p>One sentence in books: <em>How does "informative vs persuasive" connect to the Statement of Inquiry?</em></p><div class="extension-note"><strong>Extension:</strong> Find one advertisement or news headline before next lesson. Be ready to explain whether it is primarily informative or persuasive.</div>`}
+    ]
+  },
+  w1l2:{eyebrow:'Week 1 · Lesson 2 · 50 minutes',title:'Ethos, Pathos and Logos',sub:'The three pillars of persuasive rhetoric',wotd:{word:'Credibility',pos:'noun',def:'The quality of being trusted and believed.',eg:'"Her twenty years of fieldwork gave her immediate credibility when speaking about ocean health."',task:'Write the word and definition. Name one type of person who would have high credibility on an environmental issue, and explain why.'},blocks:[
+    {phase:'Starter',title:'Vocab activity — 10 min',body:`<p>Allocate terms across the class: ethos, pathos, logos, rhetoric, credibility, empathy, logic, evidence, emotion, appeal, bias, persuade. Each student defines their term and reads it aloud. Class refines the definitions together.</p>`},
+    {phase:'Direct',title:'Ethos, Pathos and Logos — 15 min',body:`<p><strong>Ethos</strong> — credibility, ethical appeal. Quoting experts, citing credentials.<br><strong>Pathos</strong> — emotional appeal. Imagery, personal stories, language that makes you feel.<br><strong>Logos</strong> — logical appeal. Facts, statistics, data, well-structured reasoning.</p><div class="grammar-note"><strong>Grammar focus:</strong> Sentence types and persuasion. Logos tends to appear in declarative sentences. Pathos often uses exclamatory or interrogative sentences. Ethos uses embedded clauses to introduce credentials ("According to Dr. Jones, marine biologist…").</div>`},
+    {phase:'Task',title:'Image analysis — 15 min',body:`<p>For each of three images shown: which technique — ethos, pathos, or logos? What specifically creates that effect? What is the image trying to make the audience feel, think, or do?</p><p>Sentence starter: <em>"This image uses [technique] because…"</em></p>`},
+    {phase:'Task',title:'Documentary analysis — 10 min',body:`<p>Watch the short documentary clip. In books: subject matter, broader focus, one example each of logos/pathos/ethos, and what each one does for the message.</p>`}
+  ]},
+  w1l3:{eyebrow:'Week 1 · Lesson 3 · 50 minutes',title:'Watching and Analysing Persuasive Speeches',sub:'Moving from identification to analysis',wotd:{word:'Juxtaposition',pos:'noun',def:'Placing two contrasting things side by side for effect.',eg:'"The documentary juxtaposed pristine rainforest with clear-cut land to make the scale of loss immediately visible."',task:'Write the definition. Describe a time you have seen juxtaposition used — in a film, ad, photograph, or piece of writing.'},blocks:[
+    {phase:'Starter',title:'Review — 5 min',body:`<p>Quick oral quiz: three pillars of persuasion, difference between pathos and logos, can one image use more than one?</p>`},
+    {phase:'Watch',title:'Aaron Beverly speech — 10 min',body:`<p>Watch "An Unbelievable Story." Students note anything they notice — no specific instructions yet. After: what did they notice? What made them listen?</p><a class="resource-link" href="https://www.youtube.com/watch?v=xmj1LBJu_Ss" target="_blank">Watch Speech</a>`},
+    {phase:'Watch',title:'DiCaprio — UN 2014 — 10 min',body:`<p>Watch with annotation tasks: one moment of logos (what does it support?), one of pathos (what emotion?), one of ethos (how does DiCaprio establish credibility for world leaders?)</p><a class="resource-link" href="https://www.youtube.com/watch?v=vTyLSr_VCcg" target="_blank">Watch Speech</a>`},
+    {phase:'Direct',title:'Teaching TEEL — 10 min',body:`<p>Introduce TEEL. Emphasis on Explanation — not enough to identify and quote. Must explain the effect on the audience and why the creator chose it.</p><div class="grammar-note"><strong>Grammar focus:</strong> Analytical verbs. Move from "shows/uses" to: <em>highlights, emphasises, positions, evokes, reinforces, challenges, implies, compels, draws attention to.</em> Copy these into books as a reference list.</div>`},
+    {phase:'Task',title:'TEEL paragraph — 15 min',body:`<div class="task-box"><em>How does the use of one language feature in DiCaprio's speech help persuade the audience to take action on climate change?</em></div><p>Circulate. Most common error: inadequate explanation. Push students to answer "so what?"</p><div class="extension-note"><strong>Extension:</strong> Write a second TEEL comparing how Beverly and DiCaprio use the same technique differently.</div>`}
+  ]},
+  w1l4:{eyebrow:'Week 1 · Lesson 4 · Portfolio Friday',title:'Portfolio Friday — The Language of Persuasion',sub:'A creative, personal record of what you have learned about rhetoric this week',wotd:{word:'Connotation',pos:'noun',def:'An idea or feeling a word invokes beyond its literal meaning.',eg:'"The word devastation was chosen deliberately — its connotations of total loss are far stronger than damage."',task:'Write the definition. Give two examples: one word with negative connotations and one with positive connotations, both related to the environment.'},blocks:[
+    {phase:'Portfolio',title:'Portfolio task — 45 min',body:`<div class="portfolio-block"><div class="portfolio-block-label">Portfolio Friday — Week 1</div><div class="portfolio-block-title">The Language of Persuasion</div><div class="portfolio-block-body"><p><strong>Option A — The Spectrum.</strong> Draw a line: "Pure Information" at one end, "Pure Emotion" at the other. Place eight text types along it. Write one sentence justifying each placement. The interesting ones are in the middle.</p><p><strong>Option B — Argument Anatomy.</strong> Choose the DiCaprio or Beverly speech. Annotate it in detail — not just labelling, but explaining what each choice does and why. Your annotations should be longer than the text.</p><p><strong>Option C — Persuade Me.</strong> Write a one-page persuasive piece on anything you care about — without using a single fact or statistic. Rely entirely on ethos and pathos. Then reflect: what was hard about this constraint?</p></div></div>`}
+  ]},
+  w2l1:{eyebrow:'Week 2 · Lesson 1 · 50 minutes',title:'Language and Visual Techniques',sub:'Building a full toolkit of persuasive techniques',wotd:{word:'Emotive',pos:'adjective',def:'Arousing strong feelings. Emotive language picks words that trigger emotional responses rather than neutral ones.',eg:'"The journalist\'s choice to describe them as desperate families fleeing catastrophe was deliberately emotive."',task:'Rewrite this sentence using more emotive language three different ways: "The flood destroyed the village."'},blocks:[
+    {phase:'Starter',title:'Sentence work — 8 min',body:`<div class="grammar-note"><strong>Grammar focus:</strong> Three versions on the board:<br>"Sea levels are rising."<br>"Sea levels are rising. We are running out of time."<br>"Sea levels are rising — and we are the last generation with the power to stop it."<br>Which is most persuasive? What specific grammatical choices create that effect?</div>`},
+    {phase:'Direct',title:'Techniques toolkit — 20 min',body:`<p><strong>Logos:</strong> facts and statistics, repetition, graphs, well-structured arguments.<br><strong>Pathos:</strong> imagery (visual, tactile, auditory, olfactory, gustatory), similes, rhetorical questions, metaphors.<br><strong>Ethos:</strong> credible sources, expert quotes, acknowledged credentials.<br><strong>Visual/Film:</strong> colour, symbolism, imagery, diegetic and non-diegetic sound, contrast, camera angle.</p><p>For each: name, brief definition, one example in notes.</p>`},
+    {phase:'Task',title:'Technique identification — 12 min',body:`<p>Eight excerpts from environmental texts. For each: identify the technique and write one sentence explaining the effect.</p><p>Frame: <em>"The use of [technique] [analytical verb] the audience to [feel/think/do]."</em></p>`},
+    {phase:'Task',title:'Quick write — 10 min',body:`<p>Write a 5–7 sentence paragraph on plastic pollution, deforestation, or water scarcity. Deliberately use three techniques. Underline each and label in the margin.</p><div class="extension-note"><strong>Extension:</strong> Swap with a partner. Identify the three techniques and write one evaluation sentence for each.</div>`}
+  ]},
+  w2l2:{eyebrow:'Week 2 · Lesson 2 · 50 minutes',title:'Quick-Write Workshop',sub:'Building fluency and confidence in persuasive writing under pressure',wotd:{word:'Anecdote',pos:'noun',def:'A short personal story used to illustrate a larger point. Anecdotes build pathos by giving statistics a human face.',eg:'"She opened with an anecdote about her grandmother\'s village, which had stood two hundred years before the floods took it."',task:'Write a two-sentence anecdote — real or imagined — about a person whose life has been affected by a climate event. It must make the reader feel something.'},blocks:[
+    {phase:'Warm-up',title:'The hook challenge — 10 min',body:`<p>Write the best possible opening sentence for a persuasive video on one of: Amazon deforestation, plastic in the Pacific, coral bleaching, or urban air pollution. Options: a shocking statistic, a direct question, or an anecdote.</p><p>Read out three or four and discuss: does it work? What specifically makes it effective?</p>`},
+    {phase:'Task',title:'Round 1 — Argument paragraph — 12 min',body:`<p>Continuing the same topic. Write a full argument paragraph using at least two techniques, annotated in the margin.</p><div class="grammar-note"><strong>Grammar focus:</strong> Subordinating conjunctions. "Although," "because," "while," "despite," "unless" allow layered arguments in a single sentence. Include at least one.</div>`},
+    {phase:'Task',title:'Round 2 — Peer feedback — 8 min',body:`<p>Swap books. Give one specific strength and one targeted suggestion. Three minutes to consider the feedback and make one revision.</p>`},
+    {phase:'Task',title:'Round 3 — Call to action — 12 min',body:`<p>Write closing lines. Not "we should all do our part" — something that makes the audience feel individually powerful and responsible. Share examples. What does an effective call to action do?</p>`},
+    {phase:'Close',title:'Reflection — 8 min',body:`<p>In books: which part of writing was hardest today, and what to practise before the assessment?</p><div class="extension-note"><strong>Extension:</strong> Assemble today's hook, argument, and call to action into a short script (~200 words). Read it aloud and fix anything that sounds awkward.</div>`}
+  ]},
+  w2l3:{eyebrow:'Week 2 · Lesson 3 · 50 minutes',title:'Debate — Should Australia Do More?',sub:'Using persuasion in real time',wotd:{word:'Counterargument',pos:'noun',def:'An argument made in opposition to a previously stated position.',eg:'"The most persuasive part was how she directly addressed the counterargument about economic cost and dismantled it."',task:'Write the strongest counterargument you can think of against climate action. Then write a rebuttal.'},blocks:[
+    {phase:'Setup',title:'Debate structure — 10 min',body:`<div class="debate-box"><div class="debate-motion">"Australia should be doing far more to address the climate crisis — and it should start now."</div><p style="font-size:0.82rem;opacity:0.8;margin-top:0.75rem;">Placed in Affirmative or Negative regardless of personal view. Arguing a position you don't hold is one of the highest rhetorical skills.</p></div>`},
+    {phase:'Prep',title:'Team preparation — 12 min',body:`<p>Three strongest arguments per team. Draw from: logos (data), pathos (human stories), ethos (scientific consensus). Assign speakers.</p><div class="grammar-note"><strong>Grammar focus:</strong> Modal verbs in argument. "Could" (possibility) vs "must" (obligation) vs "will need to" (inevitability). Choose deliberately.</div>`},
+    {phase:'Debate',title:'The debate — 20 min',body:`<p>3 x 1-minute speeches + 1-minute rebuttal per side. Audience notes: one strong logos, pathos, and ethos moment from each side.</p>`},
+    {phase:'Debrief',title:'Analysis — 8 min',body:`<p>Which team was most persuasive and why? Which argument was hardest to counter? What would have made either side stronger?</p><p>In books: one thing to remember for their own writing, one thing they'd do differently.</p><div class="extension-note"><strong>Extension:</strong> Write a 200-word response to the motion, drawing on the best arguments from both sides.</div>`}
+  ]},
+  w2l4:{eyebrow:'Week 2 · Lesson 4 · Portfolio Friday',title:'Portfolio Friday — Techniques as Art',sub:'Making your knowledge of persuasive techniques visible and personal',wotd:{word:'Symbolism',pos:'noun',def:'The use of symbols to represent ideas beyond their literal meaning.',eg:'"The repeated image of a polar bear on shrinking ice became a symbol of the entire climate crisis."',task:'What symbol would you use in your video to represent your climate justice issue? Describe it and explain what it would communicate.'},blocks:[
+    {phase:'Portfolio',title:'Portfolio task — 45 min',body:`<div class="portfolio-block"><div class="portfolio-block-label">Portfolio Friday — Week 2</div><div class="portfolio-block-title">Techniques as Art</div><div class="portfolio-block-body"><p><strong>Option A — The Umbrella (but better).</strong> Make your own version of a diagram showing all techniques under ethos/pathos/logos — but use a different structure: an ecosystem, solar system, tree, building, recipe. The structure should be a metaphor. Annotate thoroughly.</p><p><strong>Option B — Side-by-side analysis.</strong> Find two different persuasive texts on the same environmental issue (one logos-heavy, one pathos-heavy). Present them side by side with detailed annotations. Write: which is more effective for which audience?</p><p><strong>Option C — The anti-advertisement.</strong> Design an advertisement that uses every technique visibly. Next to each element, note what technique it uses and what effect it creates. Make it feel like both a real advertisement and an analysis of itself.</p></div></div>`}
+  ]},
+  w3l1:{eyebrow:'Week 3 · Lesson 1 · 50 minutes',title:'"How to Move a Country" — Reading Fiji',sub:'A close encounter with high-quality journalism and climate justice',wotd:{word:'Unprecedented',pos:'adjective',def:'Never done or known before.',eg:'"Scientists described the bleaching event as unprecedented — affecting over 90 percent of the reef in a single season."',task:'Before reading: predict what makes the Fijian relocation plan "unprecedented." Then read and check your prediction.'},blocks:[
+    {phase:'Context',title:'Background — 10 min',body:`<p>Pacific geography, climate justice basics, what Pacific Island nations have contributed to global emissions vs. what they stand to lose. Show the video introduction.</p><a class="resource-link" href="https://www.youtube.com/watch?v=HoflNRUFrsQ" target="_blank">Watch video</a>`},
+    {phase:'Reading',title:'Close reading — 20 min',body:`<p>Read "How to Move a Country." Annotate: circle emotive words, underline statistics/logos, star expert quotes/ethos, question mark anything to ask about.</p><a class="resource-link" href="https://www.theguardian.com/environment/2022/nov/08/how-to-move-a-country-fiji-radical-plan-escape-rising-seas-climate-crisis" target="_blank">Full Article</a>`},
+    {phase:'Discussion',title:'Discussion — 10 min',body:`<p>Most powerful moment and why? Who is Lyons' intended audience and how does that shape her choices? How does the article connect to the Statement of Inquiry?</p>`},
+    {phase:'Task',title:'Written response — 10 min',body:`<div class="task-box"><em>How does one specific language feature in the Fiji article position the reader to feel sympathy for the communities being relocated?</em></div><div class="extension-note"><strong>Extension:</strong> Rewrite Lyons' opening three different ways — one leading with pathos, one with logos, one with ethos. Which is most effective for a newspaper audience?</div>`}
+  ]},
+  w3l2:{eyebrow:'Week 3 · Lesson 2 · 50 minutes',title:'Using Language — Voice, Tone, and What Language Sounds Like',sub:'What happens when we hear persuasive language aloud',wotd:{word:'Register',pos:'noun',def:'The level of formality chosen to suit the context, purpose, and audience.',eg:'"She shifted register mid-speech, moving from formal policy language into a conversational tone — a deliberate choice to close the distance."',task:'What register is most effective for a persuasive video aimed at Australian teenagers aged 13 to 18? Describe it in your own words.'},blocks:[
+    {phase:'Starter',title:'Grammar focus — 10 min',body:`<div class="grammar-note"><strong>Grammar focus — Active vs Passive:</strong><br>"The mining company contaminated the river." (active — assigns responsibility)<br>"The river was contaminated." (passive — hides who did it)<br>Write three examples: one passive sentence that hides responsibility, then rewrite in active voice that assigns it.</div>`},
+    {phase:'Task',title:'Read-aloud workshop — 25 min',body:`<p>In pairs, each choose 8–10 lines from the Fiji article introduction. Before reading aloud together: which words to emphasise? Where should pace slow or speed up? What emotion should the voice convey?</p><p>Each pair reads to another pair. Listeners give one piece of feedback: how did the voice affect meaning?</p>`},
+    {phase:'Direct',title:'Sentence variety for effect — 10 min',body:`<p>Look at Lyons' sentence lengths deliberately. She mixes very short ("The task is huge.") with long, dense ones. Short sentences land facts. Long ones build context and accumulate evidence.</p><div class="task-box"><strong>In your book:</strong> Find one example of each in the article. Copy the sentence and write one sentence explaining its effect.</div>`},
+    {phase:'Close',title:'Reflection — 5 min',body:`<p>What do you now notice about your own writing voice? What one thing will you consciously change in your assessment script as a result of today?</p>`}
+  ]},
+  w3l3:{eyebrow:'Week 3 · Lesson 3 · 50 minutes',title:'Research Skills and Source Reliability',sub:'Finding, evaluating, and referencing sources',wotd:{word:'Corroborate',pos:'verb',def:'To confirm or support a statement with evidence from another source.',eg:'"Before including the statistic, she made sure to corroborate it across three different peer-reviewed sources."',task:'Why is it important to corroborate information before using it in your assessment? What could go wrong if you do not?'},blocks:[
+    {phase:'Direct',title:'Assessment introduction — 15 min',body:`<p>Walk through the assessment task in full: what it requires, conditions, submission process, timeline. Answer questions. Key emphasis: topic must focus on a specific country or company, not just "climate change" generally.</p>`},
+    {phase:'Direct',title:'Source reliability — 15 min',body:`<p>Five sources about the same environmental topic — from peer-reviewed science to social media. Evaluate each: Who wrote it? When? Purpose? Audience? Does it cite its own evidence?</p><p>Rank from most to least reliable. Discuss.</p><a class="resource-link" href="https://cgs-act.libguides.com/c.php?g=972732&p=7077537" target="_blank">CGS Library</a>`},
+    {phase:'Task',title:'Referencing practice — 10 min',body:`<p>Harvard format: Author Surname, Initial. (Year) <em>Title</em>, Organisation, accessed Day Month Year.</p><p>Practise writing a reference for two provided sources, then find one source for their own topic and write its reference.</p>`},
+    {phase:'Task',title:'Topic selection — 10 min',body:`<p>Begin planning scaffold: chosen topic, rationale for that choice, two key stakeholders, two initial sources. Reviewed at the start of next lesson.</p><div class="extension-note"><strong>Extension:</strong> Find four reliable sources on your topic before next lesson. Harvard reference each and note one key piece of information from each.</div>`}
+  ]},
+  w3l4:{eyebrow:'Week 3 · Lesson 4 · Portfolio Friday',title:'Portfolio Friday — Climate Justice Map',sub:'Visualising the global reach of climate injustice',wotd:{word:'Stakeholder',pos:'noun',def:'A person or group with an interest in a particular issue.',eg:'"Key stakeholders — logging companies, Indigenous communities, environmental NGOs, government agencies — held deeply conflicting interests."',task:'Identify three stakeholders in one climate justice issue. For each, write one sentence about what they stand to gain or lose.'},blocks:[
+    {phase:'Portfolio',title:'Portfolio task — 45 min',body:`<div class="portfolio-block"><div class="portfolio-block-label">Portfolio Friday — Week 3</div><div class="portfolio-block-title">Climate Justice World Map</div><div class="portfolio-block-body"><p>Draw a world map across a full double page. Annotate with at least six climate justice issues. For each: location, description (two sentences max), who is most affected and why, who has the power to change it, a small visual symbol.</p><p>At the bottom: what pattern do you notice? What does this tell you about globalisation and climate justice? How does it connect to the Statement of Inquiry?</p><p><strong>Extension:</strong> Add a second layer — arrows showing flows of money, resources, or influence. What do those flows reveal?</p></div></div>`}
+  ]},
+  w4l1:{eyebrow:'Week 4 · Lesson 1 · 50 minutes',title:'Film Techniques and the Viewer\'s Guide',sub:'Preparing to analyse short persuasive films',wotd:{word:'Diegetic',pos:'adjective',def:'Sound that exists within the world of the story. Non-diegetic sound is added for the audience, such as a musical score.',eg:'"The non-diegetic strings during the flooding footage amplified the emotional weight of images that were already devastating."',task:'Think of a film you have seen: describe one moment of non-diegetic sound and explain what effect it had on you.'},blocks:[
+    {phase:'Direct',title:'Film techniques — 20 min',body:`<p><strong>Camera angle</strong> — high (vulnerable), low (powerful), close-up (intimacy), wide (scale)<br><strong>Colour and lighting</strong> — warm/cool, saturation, contrast, silhouette<br><strong>Sound</strong> — diegetic vs non-diegetic, music, silence<br><strong>Voiceover</strong> — formal, emotional, authoritative<br><strong>Text on screen</strong> — statistics, captions, quotes<br><strong>Juxtaposition</strong> — contrast for impact</p><p>For each: what persuasive effect does it create? Connect to ethos, pathos, or logos.</p>`},
+    {phase:'Direct',title:'Viewer\'s Guide task — 10 min',body:`<p>Groups allocated one Film Festival film. Guide must include: title, date, organisation, purpose, issue, stakeholders, climate justice connection, quality of life aspect affected, target audience, solutions offered.</p>`},
+    {phase:'Task',title:'Clip analysis — 15 min',body:`<p>Watch a 2-minute extract. Pause at three moments. For each: specific technique, effect, ethos/pathos/logos?</p><p>Frame: <em>"The director uses [technique] to create [effect], which positions the audience to [feel/think/do]."</em></p>`},
+    {phase:'Prep',title:'Group preparation — 5 min',body:`<p>Confirm group and assigned film. Begin Viewer's Guide.</p>`}
+  ]},
+  w4l2:{eyebrow:'Week 4 · Lesson 2 · 50 minutes',title:'The Persuasive Film Festival',sub:'Viewing five short films on climate justice',wotd:{word:'Accountability',pos:'noun',def:'Being responsible and required to explain your actions to others.',eg:'"Activists demanded greater accountability from fossil fuel companies for decades of pollution."',task:'Who bears greatest responsibility for the climate crisis — individuals, corporations, or governments? Give one specific reason for your view.'},blocks:[
+    {phase:'Setup',title:'Viewer\'s guide presentations — 10 min',body:`<p>Each group shares their guide (~2 minutes). Audience takes brief notes on information shared.</p>`},
+    {phase:'Viewing',title:'Film Festival — 30 min',body:`<div class="debate-box"><p style="font-size:0.85rem;opacity:0.9;"><strong>Films:</strong><br>1. Oceana: Throwaway Plastic<br>2. How do we hold corporations accountable?<br>3. Extracted: The People vs. Vedanta (ActionAid)<br>4. UN Climate Justice<br>5. Coca-Cola: Plastic Pledge</p></div><p>While watching: for each film, record one technique and one sentence about its effect. Note which was most personally persuasive.</p>`},
+    {phase:'Discussion',title:'Post-festival — 10 min',body:`<p>Which was most persuasive? What specific choices made it effective? Were any manipulative rather than persuasive — and what is the difference? How do these films connect to the Statement of Inquiry?</p><div class="extension-note"><strong>Extension:</strong> Write a detailed analysis of the most persuasive film. Which combination of techniques made it more effective than the others?</div>`}
+  ]},
+  w4l3:{eyebrow:'Week 4 · Lesson 3 · 50 minutes',title:'TEEL Paragraphs and Film Analysis',sub:'Moving from observation to analysis — writing precisely about visual texts',wotd:{word:'Implicit',pos:'adjective',def:'Suggested without being directly stated. Much meaning in visual persuasion is implicit.',eg:'"The film never explicitly stated who was at fault, but the implicit message — built through juxtaposition and selective statistics — was unmistakable."',task:'Find one implicit message in any of the films. Describe how the audience receives it without it being stated.'},blocks:[
+    {phase:'Starter',title:'Analytical verbs — 10 min',body:`<div class="grammar-note"><strong>Grammar focus:</strong> Two columns — Weak vs Strong.<br>Weak: shows, uses, has, makes, does.<br>Strong: <em>evokes, positions, juxtaposes, reinforces, challenges, underscores, implies, compels, privileges, heightens, constructs.</em><br>Write five sentences using a strong verb each, in the context of a film technique.</div>`},
+    {phase:'Direct',title:'TEEL revision — 10 min',body:`<p>Emphasis on Explanation. Most common error: describing what a technique is rather than explaining what it does to the audience. Must answer: so what? Why did the creator make this choice?</p><p>Model a strong Explanation sentence using an example from a Festival film.</p>`},
+    {phase:'Task',title:'TEEL paragraph — 30 min',body:`<div class="task-box"><em>How does one visual or film technique in your assigned Festival film persuade the audience to take action on a climate justice issue?</em></div><p>Circulate with targeted feedback. Watch for: specific evidence, explanation answering "so what?", analytical verbs, connection to the specific climate justice issue.</p><div class="extension-note"><strong>Extension:</strong> Write a second TEEL comparing a language technique with a visual technique in the same film. Which is more effective and why?</div>`}
+  ]},
+  w4l4:{eyebrow:'Week 4 · Lesson 4 · Portfolio Friday',title:'Portfolio Friday — Revision Gallery Walk',sub:'Consolidating technique knowledge through collaborative and individual creative work',wotd:{word:'Synthesis',pos:'noun',def:'Combining ideas to form a new, coherent whole.',eg:'"The strongest essays synthesised examples from multiple texts to build a single layered argument."',task:'Draw one connection between something from Week 1 and something you observed in the Film Festival. Write two to three sentences making that connection.'},blocks:[
+    {phase:'Group',title:'Poster making — 10 min',body:`<p>Groups of three. Large paper divided into Ethos, Pathos, Logos. List every technique under each — language and visual. Use books, notes, and memory of the films.</p>`},
+    {phase:'Group',title:'Detective round — 5 min',body:`<p>One detective per group has 5 minutes to visit every other group's poster and note techniques not on their own. Return and add new techniques.</p>`},
+    {phase:'Portfolio',title:'Individual portfolio task — 25 min',body:`<div class="portfolio-block"><div class="portfolio-block-label">Portfolio Friday — Week 4</div><div class="portfolio-block-title">Your Personal Techniques Reference</div><div class="portfolio-block-body"><p><strong>Option A:</strong> A drawing or visual system representing all techniques under ethos, pathos, and logos. Structure is your own — something meaningful to you. Include techniques as annotations.</p><p><strong>Option B:</strong> A glossary defining as many techniques as possible, with an original example sentence for each — not the class example, but one you invented yourself about an environmental issue.</p><p>At the bottom: which three techniques do you most want to use in your assessment, and why?</p></div></div>`}
+  ]},
+  w5l1:{eyebrow:'Week 5 · Lesson 1 · 50 minutes',title:'Script Writing Workshop',sub:'Turning research into a persuasive, audible, broadcast-quality script',wotd:{word:'Coherence',pos:'noun',def:'The quality of forming a logical whole. A coherent argument flows — each sentence connects to the next.',eg:'"The script lost coherence in paragraph three, jumping from corporate liability to individual consumer choices without explanation."',task:'Read back your planning notes. Is your argument coherent? Where does it flow and where does it jump?'},blocks:[
+    {phase:'Direct',title:'Script structure — 15 min',body:`<p><strong>Hook (10–15 sec):</strong> statistic, question, or anecdote — not "Today I will talk about…"<br><strong>Context:</strong> what is the issue, who is affected?<br><strong>Evidence and analysis:</strong> facts, expert quotes, examples with techniques woven in<br><strong>Stakeholders:</strong> key players and their positions<br><strong>Solution:</strong> what needs to change — be specific<br><strong>Call to action:</strong> what should Australian teenagers feel, think, or do?</p><div class="grammar-note"><strong>Grammar focus — writing for the ear:</strong> Scripts sound different from essays. Shorter sentences. Contractions acceptable. Read aloud: run out of breath = too long. Still sounds stilted = reads like an essay. Vary sentence length deliberately.</div>`},
+    {phase:'Task',title:'Script drafting — 30 min',body:`<p>Goal: complete at least hook, context, and one evidence paragraph. Circulate. Ask students: which three techniques have you used deliberately, and where? If they cannot answer, have them go back and make conscious choices.</p>`},
+    {phase:'Peer',title:'Peer read-aloud — 5 min',body:`<p>Swap scripts. Read each other's aloud. One piece of feedback: where did it sound most like real journalism, and where did it still sound like a school essay?</p>`}
+  ]},
+  w5l2:{eyebrow:'Week 5 · Lesson 2 · 50 minutes',title:'Visual Planning and Storyboarding',sub:'Turning a script into a multimodal text',wotd:{word:'Juxtapose',pos:'verb',def:'To place two things side by side, especially to highlight their contrast or create a particular effect.',eg:'"The director juxtaposed archival footage of pristine reef with recent drone footage of bleaching, placing them in direct visual conversation."',task:'Describe one specific juxtaposition you plan to use in your video. What two things will you place side by side and what should the audience feel?'},blocks:[
+    {phase:'Direct',title:'Visual planning — 10 min',body:`<p>Plan 6–8 visual "scenes." For each: what is being said? What image/video/graphic appears? What colour/mood? Is this primarily ethos, pathos, or logos?</p><p>Every visual choice should be deliberate. The rationale will ask you to explain these choices.</p>`},
+    {phase:'Task',title:'Storyboard — 20 min',body:`<p>Six to eight scenes. For each: a sketch (quality does not matter), note of what script is happening, one sentence on what the visual does to the audience.</p>`},
+    {phase:'Task',title:'Production planning — 10 min',body:`<p>Confirm tool: PowerPoint with recording, Canva video, iMovie, CapCut, Adobe Express. Key rules: all images and music must be referenced; AI-generated images must be declared.</p>`},
+    {phase:'Task',title:'Work time — 10 min',body:`<p>Script completion first, then production. Students with complete scripts begin production.</p><div class="extension-note"><strong>Extension:</strong> Record a rough audio test. Play it back. Where does your voice drop? Where do you sound uncertain? Note what to practise before the final recording.</div>`}
+  ]},
+  w5l3:{eyebrow:'Week 5 · Lesson 3 · 50 minutes',title:'Assessment Work Time — In Class',sub:'Protected class time with teacher support available',wotd:{word:'Revise',pos:'verb',def:'To reconsider and improve in light of reflection. Revision involves reconsidering ideas and structure, not just fixing errors.',eg:'"After reading her script aloud, she realised she needed to revise the entire third section — strong evidence but no emotional appeal."',task:'Read your current script. Identify one section needing genuine revision — a structural or content change. Write what you will change and why.'},blocks:[
+    {phase:'Checkin',title:'Self-assessment — 10 min',body:`<p>Checklist: Hook genuinely grabbing? Three deliberate techniques named? Stakeholders explained? Solution present? Call to action specific and compelling? Register appropriate? Four to five sources with Harvard references?</p><p>Mark each, then prioritise today's work based on what is incomplete.</p>`},
+    {phase:'Work',title:'Production and script work — 35 min',body:`<p>Independent work time. Teacher circulates. Students with complete scripts should be in production. Those still drafting: script completion before visual elements — a weak script cannot be fixed at the last minute.</p>`},
+    {phase:'Close',title:'Next steps — 5 min',body:`<p>Preview Week 6. The in-class rationale: ~300 words, handwritten, explaining purpose and two to three deliberate technique choices. Students should be able to articulate their choices before the rationale lesson.</p>`}
+  ]},
+  w5l4:{eyebrow:'Week 5 · Lesson 4 · Portfolio Friday',title:'Portfolio Friday — Letter from the Future',sub:'A thought experiment asking you to think about climate justice from the inside',wotd:{word:'Empathy',pos:'noun',def:'The capacity to understand and share the feelings of another person or group.',eg:'"The film activated empathy by placing the audience in the perspective of a Fijian family packing up their home for the last time."',task:'What was the most emotionally effective moment you encountered in this unit? What specifically activated your empathy, and how?'},blocks:[
+    {phase:'Portfolio',title:'Portfolio task — 45 min',body:`<div class="portfolio-block"><div class="portfolio-block-label">Portfolio Friday — Week 5</div><div class="portfolio-block-title">Letter from the Future</div><div class="portfolio-block-body"><p>The year is 2075. You are writing to the people of 2026.</p><p><strong>Option A:</strong> You are someone whose life has been profoundly shaped by a climate justice issue. Write about what happened, what was lost, and what you wish the people of 2026 had understood or done differently. Be specific and human. This is a letter from a person, not a list of climate facts.</p><p><strong>Option B:</strong> You are someone writing from a world that successfully addressed the climate crisis. What specifically made the difference? What did creators, journalists, scientists, activists, ordinary people do? What does the world look like now?</p><p>At the end: one sentence connecting your letter to the Statement of Inquiry.</p><p><strong>Extension:</strong> Annotate your letter in the margins. Label where you used pathos, ethos, or logos — and which specific technique created it.</p></div></div>`}
+  ]},
+  w6l1:{eyebrow:'Week 6 · Lesson 1 · 50 minutes',title:'Assessment Work Time — Final Edits',sub:'The last class session for production',wotd:{word:'Fluency',pos:'noun',def:'The quality of flowing smoothly and naturally. In persuasive communication, fluency makes an argument feel confident and credible.',eg:'"The fluency of her delivery — unhurried and clear — made the argument feel more credible than a rushed reading of the same words."',task:'Watch 30 seconds of your video back. Write: does it sound fluent? Where does it falter and what would make it more fluent?'},blocks:[
+    {phase:'Checklist',title:'Final checklist — 10 min',body:`<ul><li>Video length: 2–3 minutes</li><li>Issue, stakeholders, and solution all present</li><li>At least three techniques used deliberately</li><li>Register appropriate for ABC News, Australian teen audience</li><li>References: 4–5 sources, Harvard format</li><li>Reference list formatted as PDF</li><li>Video uploaded to OneDrive with sharing link ready</li></ul>`},
+    {phase:'Work',title:'Final production — 35 min',body:`<p>Independent work time. Teacher available for final questions, reference checks, script feedback, submission guidance.</p>`},
+    {phase:'Prep',title:'Rationale preparation — 5 min',body:`<p>In books: two to three most deliberate technique choices. Describe: what the technique is, where it appears specifically, what effect you intended it to have on the audience. These notes are permitted in next lesson's rationale.</p>`}
+  ]},
+  w6l2:{eyebrow:'Week 6 · Lesson 2 · 50 minutes',title:'Rationale Writing — In Class',sub:'Handwritten, timed — reflecting on your creative and persuasive choices',wotd:{word:'Rationale',pos:'noun',def:'A reasoned explanation of the purpose of something and the decisions made in creating it.',eg:'"In her rationale, she explained that the close-up of a polluted river at the opening was a deliberate choice to create immediate pathos."',task:'Write your opening sentence for the rationale right now — the sentence that introduces your topic and the type of video you made.'},blocks:[
+    {phase:'Direct',title:'Structure recap — 10 min',body:`<p>Requirements: ~300 words, handwritten, covering purpose and 2–3 deliberate technique choices.</p><p>Structure: Introduction (~50 words — topic, video type, audience); Point 1 (80–100 words — one problem and one technique, why you chose it, intended effect); Point 2 (same); brief conclusion (most important takeaway).</p><p>The technique is the evidence. The explanation of how and why it works is the analysis.</p>`},
+    {phase:'Task',title:'Rationale writing — 40 min',body:`<p>Students write their rationale in class under timed conditions. Notes from Lesson 1 may be used. Handwritten.</p>`}
+  ]},
+  w6l3:{eyebrow:'Week 6 · Lesson 3 · 50 minutes',title:'Submission and Reflection',sub:'Submitting the assessment and reflecting on the unit',wotd:{word:'Transformation',pos:'noun',def:'A fundamental change in form or outlook. Learning that sticks changes how you see and engage with the world.',eg:'"The unit marked a transformation in how she read the news — she could never watch a documentary without noticing the deliberate choices behind it."',task:'In what way has this unit changed how you think about language, the environment, or persuasion? Be specific and honest.'},blocks:[
+    {phase:'Task',title:'Submission — 20 min',body:`<p>Upload video to OneDrive → sharing link → paste into Connect text box → upload references PDF to file box → confirm submission.</p>`},
+    {phase:'Share',title:'Sharing — 15 min',body:`<p>Volunteers share one technique they used and why. Class responds: what did they notice? What was most effective?</p>`},
+    {phase:'Reflect',title:'Big picture reflection — 15 min',body:`<p>In books: <em>"What does the Statement of Inquiry mean to you now that it did not mean at the beginning?"</em> Refer to at least one specific text studied during the unit.</p>`}
+  ]},
+  w6l4:{eyebrow:'Week 6 · Lesson 4 · Portfolio Friday — Final',title:'Portfolio Friday — Letter to Future Year 7s',sub:'Your final portfolio entry — honest, specific, and genuinely useful to someone who comes after you',wotd:{word:'Legacy',pos:'noun',def:'Something handed down by a predecessor. What do you leave behind, and what did those before you leave for you?',eg:'"The question of what legacy this generation will leave for the next is not just poetic — it is the central political question of our time."',task:'Write one sentence about what legacy you hope your persuasive video leaves — even if only one person watches it.'},blocks:[
+    {phase:'Portfolio',title:'Portfolio task — 45 min',body:`<div class="portfolio-block"><div class="portfolio-block-label">Portfolio Friday — Week 6</div><div class="portfolio-block-title">Dear Future Year 7</div><div class="portfolio-block-body"><p>Write a genuine letter to the Year 7 students who will do this unit next year. Cover: what to expect, what will be harder than they think, what surprised you, what you are most proud of, and what advice you would actually give them.</p><p>Requirements: honest, specific (no vague encouragements — name actual things, actual moments, actual texts), and the kind of letter you would have wanted to receive at the start of the unit. Approximately 300 words.</p><p><strong>Final challenge:</strong> Somewhere in the letter, explain what you now understand the Statement of Inquiry to mean — in your own words, from having done the work.</p></div></div>`}
+  ]}
+};
+
+function buildWOTD(w) {
+  return `<div class="wotd"><div class="wotd-marker">Word of the Day</div><div><div class="wotd-word">${w.word}</div><div class="wotd-pos">${w.pos}</div><div class="wotd-def">${w.def}</div><div class="wotd-eg">${w.eg}</div><div class="wotd-task"><strong>In your book:</strong> ${w.task}</div></div></div>`;
+}
+
+function open_lesson(id) {
+  const l = LESSONS[id]; if (!l) return;
+  document.getElementById('m-eyebrow').textContent = l.eyebrow;
+  document.getElementById('m-title').textContent = l.title;
+  document.getElementById('m-sub').textContent = l.sub;
+  let html = buildWOTD(l.wotd);
+  l.blocks.forEach((b, i) => {
+    html += `<div class="lesson-block"><div class="lesson-block-head${i===0?' open':''}" onclick="toggle_block(this)"><span class="block-phase">${b.phase}</span><span class="block-title">${b.title}</span><span class="chevron">&#9660;</span></div><div class="lesson-block-body${i===0?' open':''}">${b.body}</div></div>`;
+  });
+  document.getElementById('m-body').innerHTML = html;
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function toggle_block(head) {
+  head.nextElementSibling.classList.toggle('open');
+  head.classList.toggle('open');
+}
+
+function close_overlay(e) { if (e.target === document.getElementById('overlay')) close_modal(); }
+function close_modal() { document.getElementById('overlay').classList.remove('open'); document.body.style.overflow = ''; }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') close_modal(); });
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+
+// sticky nav
+const nav = document.querySelector('nav');
+if (nav) window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60), { passive: true });
+
+// scroll reveal
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+</script>
+
+<script>
+// ── HERO CANVAS ──────────────────────────────────────────────────────
+(function(){
+  const canvas=document.getElementById('hero-canvas');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  const hero=canvas.parentElement;
+  let W,H,t=0,raf;
+  const C={star:'rgba(200,230,200,',wave:'rgba(90,160,110,',mist:'rgba(100,160,120,',ripple:'rgba(80,140,100,',bird:'rgba(180,210,180,',pollen:'rgba(200,220,150,',leaf:['#2d6642','#3a7a50','#4a9060','#2a5c3a','#355e40']};
+  const stars=[];function initStars(){stars.length=0;for(let i=0;i<120;i++)stars.push({x:Math.random()*W,y:Math.random()*H*0.55,r:Math.random()*1.2+0.2,a:Math.random(),sp:Math.random()*0.008+0.002,ph:Math.random()*Math.PI*2});}
+  const particles=[];function initParticles(){particles.length=0;for(let i=0;i<60;i++)particles.push({x:Math.random()*W,y:Math.random()*H*0.75,r:Math.random()*2+0.5,vx:(Math.random()-0.5)*0.3,vy:-Math.random()*0.4-0.1,a:Math.random()*0.6+0.1,ph:Math.random()*Math.PI*2,sp:Math.random()*0.015+0.005});}
+  const birds=[];function initBirds(){birds.length=0;for(let i=0;i<7;i++)birds.push({x:Math.random()*W,y:H*(0.08+Math.random()*0.22),sp:0.4+Math.random()*0.5,size:4+Math.random()*5,flapph:Math.random()*Math.PI*2,flapsp:0.06+Math.random()*0.04,wavy:Math.random()*0.3+0.1,waveph:Math.random()*Math.PI*2});}
+  const fLeaves=[];function initLeaves(){fLeaves.length=0;for(let i=0;i<18;i++)fLeaves.push({x:Math.random()*W,y:Math.random()*H*0.7,rot:Math.random()*Math.PI*2,rotSp:(Math.random()-0.5)*0.03,vy:0.3+Math.random()*0.4,vx:(Math.random()-0.5)*0.3,size:5+Math.random()*6,col:Math.floor(Math.random()*C.leaf.length),sway:Math.random()*0.025+0.01,ph:Math.random()*Math.PI*2,a:0.4+Math.random()*0.4});}
+  const trees=[{x:0.05,scale:1.1,sway:6,phase:0},{x:0.12,scale:0.75,sway:4,phase:1.2},{x:0.78,scale:1.2,sway:7,phase:0.5},{x:0.86,scale:0.85,sway:5,phase:2.1},{x:0.93,scale:0.65,sway:3,phase:3.0},{x:0.98,scale:1.0,sway:6,phase:1.7}];
+  function resize(){W=canvas.width=hero.offsetWidth;H=canvas.height=hero.offsetHeight;}
+  function drawTree(x,baseY,scale,sway,phase){const s=scale,sw=Math.sin(t*0.018+phase)*sway;ctx.save();ctx.translate(x,baseY);ctx.beginPath();ctx.moveTo(-5*s,0);ctx.quadraticCurveTo(sw*0.3,-80*s,sw,-160*s);ctx.quadraticCurveTo(sw*0.7+5*s,-160*s,5*s,0);ctx.closePath();ctx.fillStyle='#162a1c';ctx.fill();[{dy:-120*s,rx:60*s,ry:45*s,c:0},{dy:-155*s,rx:48*s,ry:38*s,c:1},{dy:-185*s,rx:38*s,ry:32*s,c:2},{dy:-210*s,rx:26*s,ry:22*s,c:3}].forEach((l,i)=>{const lsw=sw*(1+i*0.15);ctx.beginPath();ctx.ellipse(lsw,l.dy,l.rx,l.ry,0,0,Math.PI*2);ctx.fillStyle=C.leaf[l.c%C.leaf.length];ctx.fill();});ctx.restore();}
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const grd=ctx.createLinearGradient(0,0,0,H);grd.addColorStop(0,'#091810');grd.addColorStop(0.4,'#122a1c');grd.addColorStop(0.7,'#1c3828');grd.addColorStop(1,'#243d30');ctx.fillStyle=grd;ctx.fillRect(0,0,W,H);
+    stars.forEach(s=>{const a=(Math.sin(t*s.sp+s.ph)*0.4+0.6)*s.a*0.7;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=C.star+a+')';ctx.fill();});
+    const gY=H*0.68,wY=H*0.72;
+    for(let i=0;i<3;i++){const my=gY-i*H*0.04,moff=Math.sin(t*0.003+i*1.2)*40;const mg=ctx.createLinearGradient(0,my-30,0,my+40);mg.addColorStop(0,C.mist+'0)');mg.addColorStop(0.4,C.mist+(0.06-i*0.015)+')');mg.addColorStop(1,C.mist+'0)');ctx.fillStyle=mg;ctx.beginPath();ctx.ellipse(W/2+moff,my,W*0.7,35,0,0,Math.PI*2);ctx.fill();}
+    trees.forEach(tr=>drawTree(tr.x*W,gY,tr.scale,tr.sway,tr.phase));
+    const gg=ctx.createLinearGradient(0,gY,0,H*0.73);gg.addColorStop(0,'#1a3a24');gg.addColorStop(1,'#122a1a');ctx.fillStyle=gg;ctx.fillRect(0,gY,W,H*0.07);
+    for(let i=0;i<55;i++){const gx=(i/55)*W,gh=18+(i%7)*5,gsw=Math.sin(t*0.02+i*0.35)*4;ctx.beginPath();ctx.moveTo(gx,gY+4);ctx.quadraticCurveTo(gx+gsw*0.5,gY-gh*0.5,gx+gsw,gY-gh);ctx.strokeStyle=C.leaf[i%C.leaf.length];ctx.lineWidth=1.2;ctx.globalAlpha=0.55;ctx.stroke();ctx.globalAlpha=1;}
+    const wg=ctx.createLinearGradient(0,wY,0,H);wg.addColorStop(0,'#0d2418');wg.addColorStop(1,'#091610');ctx.fillStyle=wg;ctx.fillRect(0,wY,W,H-wY);
+    for(let i=0;i<8;i++){const rx=(W*0.1+i*W*0.11+Math.sin(t*0.012+i*0.8)*18);ctx.beginPath();ctx.ellipse(rx,wY+H*0.025+i*H*0.012,20+Math.sin(t*0.015+i)*12,2.5,0,0,Math.PI*2);ctx.fillStyle=C.wave+(0.06+0.04*Math.sin(t*0.02+i*1.3))+')';ctx.fill();}
+    for(let i=0;i<4;i++){const prog=((t*0.006+i*0.25)%1),rx=W*(0.25+i*0.18),rr=prog*60;ctx.beginPath();ctx.ellipse(rx,wY+H*0.04,rr,rr*0.3,0,0,Math.PI*2);ctx.strokeStyle=C.ripple+((1-prog)*0.07)+')';ctx.lineWidth=1;ctx.stroke();}
+    ctx.beginPath();ctx.moveTo(0,wY);for(let x=0;x<=W;x+=4)ctx.lineTo(x,wY+Math.sin(x*0.018+t*0.025)*2.5+Math.sin(x*0.009+t*0.018)*1.5);ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fillStyle='rgba(13,36,24,0.6)';ctx.fill();
+    fLeaves.forEach(l=>{l.rot+=l.lrs||l.rotSp;l.x+=l.vx+Math.sin(t*l.sway+l.ph)*0.6;l.y+=l.vy;if(l.y>H*0.73){l.y=-20;l.x=Math.random()*W;}ctx.save();ctx.translate(l.x,l.y);ctx.rotate(l.rot);ctx.globalAlpha=l.a;ctx.beginPath();ctx.moveTo(0,-l.size);ctx.bezierCurveTo(l.size*0.8,-l.size*0.5,l.size*0.8,l.size*0.5,0,l.size);ctx.bezierCurveTo(-l.size*0.8,l.size*0.5,-l.size*0.8,-l.size*0.5,0,-l.size);ctx.fillStyle=C.leaf[l.col];ctx.fill();ctx.globalAlpha=1;ctx.restore();});
+    particles.forEach(p=>{p.x+=p.vx+Math.sin(t*p.sp+p.ph)*0.4;p.y+=p.vy;if(p.y<-10){p.y=H*0.75;p.x=Math.random()*W;}if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;const pa=p.a*(0.5+0.5*Math.sin(t*p.sp*2+p.ph));ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=C.pollen+pa+')';ctx.fill();});
+    birds.forEach(b=>{b.x+=b.sp;b.y+=Math.sin(t*b.wavy*0.04+b.waveph)*0.3;if(b.x>W+60){b.x=-60;b.y=H*(0.08+Math.random()*0.22);}const flap=Math.sin(t*b.flapsp+b.flapph),sz=b.size,wing=flap*sz*0.5;ctx.save();ctx.translate(b.x,b.y);ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(-sz*0.6,-wing,-sz,wing*0.2);ctx.quadraticCurveTo(-sz*0.2,sz*0.15,0,0);ctx.quadraticCurveTo(sz*0.6,-wing,sz,wing*0.2);ctx.quadraticCurveTo(sz*0.2,sz*0.15,0,0);ctx.fillStyle=C.bird+'0.55)';ctx.fill();ctx.restore();});
+    t++;raf=requestAnimationFrame(draw);
+  }
+  function init(){resize();initStars();initParticles();initBirds();initLeaves();if(raf)cancelAnimationFrame(raf);draw();}
+  window.addEventListener('resize',init,{passive:true});
+  const obs=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){if(!raf)draw();}else{cancelAnimationFrame(raf);raf=null;}},{threshold:0.01});
+  obs.observe(hero);init();
+})();
+
+// ── NATURE DIVIDER ──────────────────────────────────────────────────
+(function(){
+  const canvas=document.getElementById('nature-canvas');if(!canvas)return;
+  const ctx=canvas.getContext('2d');let W,H,t=0,raf;const wrap=canvas.parentElement;
+  const stars=[];const pts=[];const birds2=[];
+  const TREES=[{xf:0.07,scale:0.85,sway:5,ph:0},{xf:0.22,scale:1.1,sway:7,ph:1.2},{xf:0.42,scale:0.75,sway:4,ph:2.5},{xf:0.52,scale:1.2,sway:8,ph:0.6},{xf:0.68,scale:0.9,sway:5,ph:3.1},{xf:0.82,scale:1.05,sway:6,ph:1.8},{xf:0.95,scale:0.8,sway:4,ph:2.0}];
+  const LC=['#2d5e3a','#386048','#4a7058','#568068','#3a6848'];
+  function resize(){W=canvas.width=wrap.offsetWidth;H=canvas.height=wrap.offsetHeight||220;}
+  function init(){resize();stars.length=0;pts.length=0;birds2.length=0;for(let i=0;i<80;i++)stars.push({x:Math.random()*W,y:Math.random()*H*0.55,r:Math.random()*1.2+0.3,sp:Math.random()*0.007+0.002,ph:Math.random()*Math.PI*2,a:Math.random()*0.6+0.2});for(let i=0;i<40;i++)pts.push({x:Math.random()*W,y:Math.random()*H*0.8,r:Math.random()*1.8+0.4,vx:(Math.random()-0.5)*0.25,vy:-(Math.random()*0.3+0.06),ph:Math.random()*Math.PI*2,sp:Math.random()*0.012+0.004,a:Math.random()*0.45+0.1});for(let i=0;i<6;i++)birds2.push({x:Math.random()*W,y:H*(0.1+Math.random()*0.28),sp:0.5+Math.random()*0.6,sz:4+Math.random()*5,fph:Math.random()*Math.PI*2,fsp:0.06+Math.random()*0.04,wy:Math.random()*0.25+0.08,wph:Math.random()*Math.PI*2});if(raf)cancelAnimationFrame(raf);draw();}
+  function drawNTree(tx,baseY,scale,sway,phase){const s=scale,sw=Math.sin(t*0.018+phase)*sway;ctx.save();ctx.translate(tx,baseY);ctx.beginPath();ctx.moveTo(-5*s,0);ctx.quadraticCurveTo(sw*0.3,-70*s,sw,-145*s);ctx.quadraticCurveTo(sw*0.7+5*s,-145*s,5*s,0);ctx.closePath();ctx.fillStyle='#152a1e';ctx.fill();[{dy:-105*s,rx:40*s,ry:30*s,c:0},{dy:-130*s,rx:32*s,ry:25*s,c:1},{dy:-152*s,rx:26*s,ry:20*s,c:2},{dy:-170*s,rx:18*s,ry:15*s,c:3},{dy:-185*s,rx:12*s,ry:10*s,c:4}].forEach((l,i)=>{const lsw=sw*(1+i*0.12);ctx.beginPath();ctx.ellipse(lsw,l.dy,l.rx,l.ry,0,0,Math.PI*2);ctx.fillStyle=LC[l.c];ctx.fill();});ctx.restore();}
+  function draw(){
+    ctx.clearRect(0,0,W,H);const gY=H*0.82,wY=H*0.88;
+    const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#091810');sky.addColorStop(0.6,'#112a1c');sky.addColorStop(1,'#1a3828');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+    stars.forEach(s=>{const a=(Math.sin(t*s.sp+s.ph)*0.4+0.6)*s.a*0.65;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(210,235,215,${a})`;ctx.fill();});
+    ctx.beginPath();ctx.moveTo(0,H);[0,0.07,0.13,0.2,0.27,0.33,0.4,0.47,0.53,0.6,0.67,0.73,0.8,0.87,0.93,1].forEach((xf,i)=>{const ys=[0.72,0.48,0.62,0.42,0.56,0.38,0.52,0.35,0.50,0.34,0.48,0.38,0.52,0.36,0.50,0.42];ctx.lineTo(xf*W,ys[i]*H);});ctx.lineTo(W,H);ctx.closePath();ctx.fillStyle='rgba(15,30,20,0.7)';ctx.fill();
+    TREES.forEach(tr=>drawNTree(tr.xf*W,gY,tr.scale,tr.sway,tr.ph));
+    const gg=ctx.createLinearGradient(0,gY,0,wY);gg.addColorStop(0,'#1a3822');gg.addColorStop(1,'#0e2418');ctx.fillStyle=gg;ctx.fillRect(0,gY,W,H-gY);
+    const wg=ctx.createLinearGradient(0,wY,0,H);wg.addColorStop(0,'#0d2418');wg.addColorStop(1,'#091610');ctx.fillStyle=wg;ctx.fillRect(0,wY,W,H-wY);
+    ctx.beginPath();ctx.moveTo(0,wY);for(let i=0;i<=W;i+=5)ctx.lineTo(i,wY+Math.sin(i*0.015+t*0.022)*2+Math.sin(i*0.008+t*0.015)*1.5);ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fillStyle='rgba(13,36,24,0.55)';ctx.fill();
+    pts.forEach(p=>{p.x+=p.vx+Math.sin(t*0.012+p.ph)*0.3;p.y+=p.vy;if(p.y<-8){p.y=H*0.82;p.x=Math.random()*W;}if(p.x<-5)p.x=W+5;if(p.x>W+5)p.x=-5;const pa=p.a*(0.5+0.5*Math.sin(t*p.sp+p.ph));ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(200,220,150,${pa})`;ctx.fill();});
+    birds2.forEach(b=>{b.x+=b.sp;b.y+=Math.sin(t*b.wy*0.04+b.wph)*0.3;if(b.x>W+50){b.x=-50;b.y=H*(0.1+Math.random()*0.28);}const flap=Math.sin(t*b.fsp+b.fph),sz=b.sz,wing=flap*sz*0.5;ctx.save();ctx.translate(b.x,b.y);ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(-sz*0.6,-wing,-sz,wing*0.2);ctx.quadraticCurveTo(-sz*0.2,sz*0.15,0,0);ctx.moveTo(0,0);ctx.quadraticCurveTo(sz*0.6,-wing,sz,wing*0.2);ctx.quadraticCurveTo(sz*0.2,sz*0.15,0,0);ctx.fillStyle='rgba(180,210,180,0.5)';ctx.fill();ctx.restore();});
+    t++;raf=requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',init,{passive:true});
+  const obs=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){if(!raf)draw();}else{cancelAnimationFrame(raf);raf=null;}},{threshold:0.01});
+  obs.observe(canvas);init();
+})();
+
+// ── READER CANVAS ──────────────────────────────────────────────────
+(function(){
+  const c=document.getElementById('reader-canvas');if(!c)return;
+  const x=c.getContext('2d');const W=220,H=250;let t=0,raf;
+  const pts=Array.from({length:14},()=>({px:Math.random()*W,py:Math.random()*H*0.75,r:Math.random()*1.8+0.4,vx:(Math.random()-0.5)*0.25,vy:-(Math.random()*0.35+0.08),ph:Math.random()*Math.PI*2,a:Math.random()*0.5+0.15}));
+  const lvs=Array.from({length:6},(_,i)=>({lx:80+Math.random()*80,ly:30+Math.random()*60,lr:Math.random()*Math.PI*2,lrs:(Math.random()-0.5)*0.045,lvy:0.28+Math.random()*0.3,lvx:(Math.random()-0.5)*0.22,ls:4+Math.random()*4,lph:Math.random()*Math.PI*2,la:0.55+Math.random()*0.3,col:['#2d6642','#3a7a50','#4a9060','#2a5c3a'][i%4]}));
+  function draw(){
+    x.clearRect(0,0,W,H);const sw=Math.sin(t*0.018)*3;
+    x.beginPath();x.ellipse(110,232,88,9,0,0,Math.PI*2);x.fillStyle='rgba(10,25,15,0.55)';x.fill();
+    x.beginPath();x.moveTo(140,232);x.quadraticCurveTo(143+sw*0.3,185,140+sw,150);x.quadraticCurveTo(138+sw*0.7,125,138+sw,110);x.lineWidth=10;x.strokeStyle='#1e3822';x.lineCap='round';x.stroke();
+    const cx=138+sw,cb=108;[{dy:0,rx:48,ry:36,col:'#2d5e3a'},{dy:-28,rx:38,ry:29,col:'#3a7050'},{dy:-52,rx:30,ry:24,col:'#3a7050'},{dy:-72,rx:22,ry:18,col:'#4a8862'},{dy:-88,rx:15,ry:12,col:'#56966e'}].forEach(l=>{x.beginPath();x.ellipse(cx+sw*0.4,cb+l.dy,l.rx,l.ry,0,0,Math.PI*2);x.fillStyle=l.col;x.fill();});
+    [[28,232],[35,232],[42,232],[175,232],[183,232],[190,232]].forEach(([gx,gy],i)=>{const gs=Math.sin(t*0.02+i*0.5)*3;x.beginPath();x.moveTo(gx,gy);x.quadraticCurveTo(gx+gs,gy-10,gx+gs*1.3,gy-18);x.strokeStyle=i%2?'#2d5038':'#3a6040';x.lineWidth=1.8;x.lineCap='round';x.globalAlpha=0.75;x.stroke();x.globalAlpha=1;});
+    x.beginPath();x.moveTo(62,222);x.quadraticCurveTo(85,218,100,220);x.quadraticCurveTo(112,221,122,222);x.strokeStyle='#4a6a85';x.lineWidth=9;x.lineCap='round';x.stroke();
+    x.beginPath();x.ellipse(124,221,8,4.5,-0.2,0,Math.PI*2);x.fillStyle='#32506a';x.fill();
+    const by=Math.sin(t*0.025)*1.2;
+    x.beginPath();x.moveTo(70,222);x.quadraticCurveTo(68,200+by,70,182+by);x.quadraticCurveTo(72,170+by,75,163+by);x.strokeStyle='#c8922a';x.lineWidth=11;x.lineCap='round';x.stroke();
+    const hy=153+by;x.beginPath();x.arc(75,hy,13,0,Math.PI*2);x.fillStyle='#c8922a';x.fill();
+    x.beginPath();x.moveTo(63,hy-2);x.quadraticCurveTo(65,hy-14,75,hy-13);x.quadraticCurveTo(86,hy-14,88,hy-2);x.fillStyle='#1e1008';x.fill();x.beginPath();x.arc(63,hy-1,2.5,0,Math.PI*2);x.fill();
+    const bc=t%180;const eh=bc>173?Math.max(0.3,1.5-(bc-173)*0.6):1.5;x.beginPath();x.ellipse(71,hy+2,2,eh,0,0,Math.PI*2);x.ellipse(79,hy+2,2,eh,0,0,Math.PI*2);x.fillStyle='#1c1c1c';x.fill();
+    x.beginPath();x.arc(75,hy+4,5,0.2,Math.PI-0.2);x.strokeStyle='#8c4020';x.lineWidth=1.5;x.stroke();
+    x.beginPath();x.moveTo(70,178+by);x.quadraticCurveTo(58,192,52,205);x.strokeStyle='#c8922a';x.lineWidth=8;x.lineCap='round';x.stroke();
+    x.beginPath();x.moveTo(74,180+by);x.quadraticCurveTo(74,193,76,206);x.strokeStyle='#c8922a';x.lineWidth=8;x.stroke();
+    const bt=Math.sin(t*0.008)*0.04;x.save();x.translate(62,208);x.rotate(bt);x.beginPath();x.rect(-22,-6,44,26);x.fillStyle='#8c3e20';x.fill();x.beginPath();x.rect(-22,-6,22,26);x.fillStyle='#b05a3a';x.fill();x.beginPath();x.moveTo(0,-6);x.lineTo(0,20);x.strokeStyle='#6a2e18';x.lineWidth=1.5;x.stroke();[1,5,9].forEach(py=>{x.beginPath();x.moveTo(-19,py);x.lineTo(-3,py);x.strokeStyle='rgba(255,255,255,0.22)';x.lineWidth=1;x.stroke();});const sl=Math.floor((t*0.04)%3);[1,5,9].forEach((py,idx)=>{x.beginPath();x.moveTo(3,py);x.lineTo(idx===sl?3+(t%30)*0.5:19,py);x.strokeStyle='rgba(255,255,255,0.16)';x.lineWidth=1;x.stroke();});x.restore();
+    pts.forEach(p=>{p.px+=p.vx+Math.sin(t*0.014+p.ph)*0.35;p.py+=p.vy;if(p.py<-8){p.py=H*0.78;p.px=Math.random()*W;}if(p.px<-5)p.px=W+5;if(p.px>W+5)p.px=-5;const pa=p.a*(0.5+0.5*Math.sin(t*0.02+p.ph));x.beginPath();x.arc(p.px,p.py,p.r,0,Math.PI*2);x.fillStyle=`rgba(200,220,150,${pa})`;x.fill();});
+    lvs.forEach(l=>{l.lr+=l.lrs;l.lx+=l.lvx+Math.sin(t*0.018+l.lph)*0.45;l.ly+=l.lvy;if(l.ly>200){l.ly=20+Math.random()*30;l.lx=80+Math.random()*80;}x.save();x.translate(l.lx,l.ly);x.rotate(l.lr);x.globalAlpha=l.la;x.beginPath();x.moveTo(0,-l.ls);x.bezierCurveTo(l.ls*0.8,-l.ls*0.5,l.ls*0.8,l.ls*0.5,0,l.ls);x.bezierCurveTo(-l.ls*0.8,l.ls*0.5,-l.ls*0.8,-l.ls*0.5,0,-l.ls);x.fillStyle=l.col;x.fill();x.globalAlpha=1;x.restore();});
+    t++;raf=requestAnimationFrame(draw);
+  }
+  const obs=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){if(!raf)draw();}else{cancelAnimationFrame(raf);raf=null;}},{threshold:0.1});
+  obs.observe(c);draw();
+})();
+
+// ── SPEAKER CANVAS ──────────────────────────────────────────────────
+(function(){
+  const c=document.getElementById('speaker-canvas');if(!c)return;
+  const x=c.getContext('2d');const W=340,H=280;let t=0,raf;
+  const words=['Ethos!','Pathos!','Logos!','Persuade!','Rhetoric!','Argue!','Analyse!'];let wordIdx=0,wordTimer=0;
+  const rings=[];
+  const symbols=['!','?','"','...','→','★'].map((s,i)=>({s,x:200+Math.cos(i*1.05)*60,y:80+Math.sin(i*1.05)*40,vx:(Math.random()-0.5)*0.4,vy:-(Math.random()*0.3+0.1),a:0,maxA:0.35+Math.random()*0.3,ph:Math.random()*Math.PI*2,sp:0.008+Math.random()*0.01,size:11+Math.random()*7}));
+  function draw(){
+    x.clearRect(0,0,W,H);
+    x.beginPath();x.moveTo(118,210);x.lineTo(222,210);x.lineTo(215,270);x.lineTo(125,270);x.closePath();x.fillStyle='#2b4a35';x.fill();
+    x.beginPath();x.moveTo(122,213);x.lineTo(218,213);x.lineTo(212,268);x.lineTo(128,268);x.closePath();x.fillStyle='#3a6045';x.fill();
+    x.beginPath();x.roundRect(110,200,120,14,4);x.fillStyle='#1e3828';x.fill();
+    x.beginPath();x.roundRect(122,196,56,8,2);x.fillStyle='#f5f0e8';x.fill();
+    x.beginPath();x.moveTo(170,200);x.lineTo(170,175);x.strokeStyle='#1e3828';x.lineWidth=3;x.lineCap='round';x.stroke();
+    x.beginPath();x.arc(170,170,8,0,Math.PI*2);x.fillStyle='#1a1a1a';x.fill();
+    x.beginPath();x.moveTo(140,210);x.lineTo(132,270);x.lineTo(125,270);x.lineTo(133,210);x.closePath();x.fillStyle='#4a6a85';x.fill();
+    x.beginPath();x.moveTo(200,210);x.lineTo(208,270);x.lineTo(215,270);x.lineTo(207,210);x.closePath();x.fillStyle='#4a6a85';x.fill();
+    x.beginPath();x.ellipse(128,271,10,5,-0.15,0,Math.PI*2);x.fillStyle='#1c1c2a';x.fill();
+    x.beginPath();x.ellipse(212,271,10,5,0.15,0,Math.PI*2);x.fillStyle='#1c1c2a';x.fill();
+    const by=Math.sin(t*0.03)*1.5;
+    x.beginPath();x.moveTo(148,210+by);x.quadraticCurveTo(145,185+by,147,165+by);x.quadraticCurveTo(149,152+by,152,145+by);x.lineTo(188,145+by);x.quadraticCurveTo(191,152+by,193,165+by);x.quadraticCurveTo(195,185+by,192,210+by);x.closePath();x.fillStyle='#c8922a';x.fill();
+    const armSwing=Math.sin(t*0.04)*18,armSwing2=Math.sin(t*0.04+0.5)*12;
+    x.beginPath();x.moveTo(150,155+by);x.quadraticCurveTo(128+armSwing*0.3,168+by,118+armSwing,185+by+armSwing2*0.5);x.strokeStyle='#c8922a';x.lineWidth=14;x.lineCap='round';x.stroke();
+    x.beginPath();x.moveTo(118+armSwing,185+by+armSwing2*0.5);x.quadraticCurveTo(105+armSwing*1.2,175+by+armSwing2,98+armSwing*1.3,165+by+armSwing2*1.2);x.strokeStyle='#c8922a';x.lineWidth=11;x.stroke();
+    x.beginPath();x.arc(95+armSwing*1.35,162+by+armSwing2*1.3,9,0,Math.PI*2);x.fillStyle='#c8922a';x.fill();
+    x.beginPath();x.moveTo(95+armSwing*1.35,162+by+armSwing2*1.3);x.lineTo(80+armSwing*1.5,152+by+armSwing2*1.5);x.strokeStyle='#c8922a';x.lineWidth=6;x.lineCap='round';x.stroke();
+    x.beginPath();x.moveTo(190,160+by);x.quadraticCurveTo(205,178+by,210,196+by);x.strokeStyle='#c8922a';x.lineWidth=13;x.lineCap='round';x.stroke();
+    const hy=130+by;
+    x.beginPath();x.arc(170,hy,22,0,Math.PI*2);x.fillStyle='#c8922a';x.fill();
+    x.beginPath();x.moveTo(149,hy-4);x.quadraticCurveTo(152,hy-24,170,hy-22);x.quadraticCurveTo(188,hy-24,191,hy-4);x.fillStyle='#1a1008';x.fill();
+    const blink=t%200;const eyeH=blink>193?Math.max(0.3,1.8-(blink-193)*0.7):1.8;
+    x.beginPath();x.ellipse(163,hy-2,2.5,eyeH,0,0,Math.PI*2);x.ellipse(177,hy-2,2.5,eyeH,0,0,Math.PI*2);x.fillStyle='#1c1c1c';x.fill();
+    const mouthOpen=Math.abs(Math.sin(t*0.12))*6;
+    x.beginPath();x.ellipse(170,hy+9,7,mouthOpen*0.5+1,0,0,Math.PI);x.fillStyle='#6a2a10';x.fill();
+    if(mouthOpen>1.5&&t%18===0)rings.push({r:8,maxR:55+Math.random()*20,a:0.6,speed:0.9+Math.random()*0.4});
+    rings.forEach((r,i)=>{r.r+=r.speed;r.a-=0.018;if(r.a<=0){rings.splice(i,1);return;}x.beginPath();x.arc(195,hy+8,r.r,-Math.PI*0.5,Math.PI*0.5);x.strokeStyle=`rgba(90,125,96,${r.a})`;x.lineWidth=2;x.stroke();});
+    wordTimer++;if(wordTimer>80){wordTimer=0;wordIdx=(wordIdx+1)%words.length;}
+    const bubbleAlpha=Math.min(1,Math.min(wordTimer/12,(80-wordTimer)/12));
+    x.globalAlpha=bubbleAlpha;x.beginPath();x.roundRect(210,40,115,52,14);x.fillStyle='#f5f0e8';x.fill();x.strokeStyle='#c8b8a0';x.lineWidth=1.5;x.stroke();
+    x.beginPath();x.moveTo(220,90);x.lineTo(200,110);x.lineTo(235,90);x.fillStyle='#f5f0e8';x.fill();x.strokeStyle='#c8b8a0';x.lineWidth=1.5;x.moveTo(220,90);x.lineTo(200,110);x.stroke();x.moveTo(200,110);x.lineTo(235,90);x.stroke();
+    x.font="bold 15px 'Libre Baskerville',serif";x.fillStyle='#2b4a35';x.textAlign='center';x.fillText(words[wordIdx],267,73);x.globalAlpha=1;x.textAlign='left';
+    symbols.forEach(sym=>{sym.x+=sym.vx+Math.sin(t*sym.sp+sym.ph)*0.4;sym.y+=sym.vy;sym.a=Math.min(sym.maxA,sym.a+0.006);if(sym.y<-15){sym.y=250;sym.x=150+Math.random()*100;sym.a=0;}x.globalAlpha=sym.a*(0.6+0.4*Math.sin(t*sym.sp*2+sym.ph));x.font=`${sym.size}px 'Libre Baskerville',serif`;x.fillStyle='#5a7d60';x.fillText(sym.s,sym.x,sym.y);x.globalAlpha=1;});
+    t++;raf=requestAnimationFrame(draw);
+  }
+  const obs=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){if(!raf)draw();}else{cancelAnimationFrame(raf);raf=null;}},{threshold:0.1});
+  obs.observe(c);
+})();
+</script>
+
+<!-- LEADERBOARD -->
+<section class="section" id="leaderboard" style="background:var(--pale-green);">
+  <div class="section-inner">
+    <div class="section-label">08 — Leaderboard</div>
+    <h2 class="section-title">Class Leaderboard</h2>
+    <p class="section-intro">Track points for exit tickets, class contribution, and homework streaks. The board sorts itself automatically as scores change.</p>
+
+    <div class="leaderboard-shell">
+      <div class="leaderboard-card">
+        <h3 style="font-family:'Libre Baskerville', serif; font-size:1.15rem; color:var(--ink);">🏆 How to Earn Points</h3>
+        <p class="leaderboard-intro">Use the quick buttons to add points during class. Names and scores save in the browser, so your board should still be there next time you open the page on the same computer.</p>
+
+        <div class="points-grid">
+          <div class="point-box">
+            <strong>+10 points</strong>
+            <span>Exit Ticket</span>
+          </div>
+          <div class="point-box">
+            <strong>+5 points</strong>
+            <span>Class Contribution</span>
+          </div>
+          <div class="point-box">
+            <strong>+5 points</strong>
+            <span>Homework Streak / Coming to Every Lesson</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="leaderboard-card">
+        <div class="leaderboard-toolbar">
+          <div class="leaderboard-meta">22 students · auto-sorted by total points</div>
+          <div class="leaderboard-actions">
+            <div class="unlock-wrap">
+              <button class="lb-btn" type="button" id="unlock-btn">Unlock Editing</button>
+              <span class="unlock-status" id="unlock-status">Students can view this board, but editing is locked.</span>
+            </div>
+            <button class="lb-btn" type="button" id="randomise-sample-btn">Load Sample Scores</button>
+            <button class="lb-btn secondary" type="button" id="reset-leaderboard-btn">Reset Scores</button>
+          </div>
+        </div>
+
+        <div class="leaderboard-table-wrap">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Student</th>
+                <th>Exit Tickets</th>
+                <th>Contribution</th>
+                <th>Homework / Attendance</th>
+                <th>Total</th>
+                <th>Quick Add</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body">
+
+          <tr data-student-index="0">
+            <td class="rank" data-rank-cell>🥇 1</td>
+            <td>
+              <input class="edit-name" type="text" value="Student 1" data-name-input />
+            </td>
+            <td data-exit>0</td>
+            <td data-contribution>0</td>
+            <td data-streak>0</td>
+            <td class="points-total" data-total>0</td>
+            <td>
+              <div class="quick-buttons">
+                <button class="quick-btn" data-action="exit">+10 Exit</button>
+                <button class="quick-btn" data-action="contribution">+5 Contrib</button>
+                <button class="quick-btn" data-action="streak">+5 Streak</button>
+                <button class="quick-btn undo" data-action="undo">Undo</button>
+              </div>
+            </td>
+          </tr>
+
+          <tr data-student-index="1">
+            <td class="rank" data-rank-cell>🥈 2</td>
+            <td>
+              <input class="edit-name" type="text" value="Student 2" data-name-input />
+            </td>
+            <td data-exit>0</td>
+            <td data-contribution>0</td>
+            <td data-streak>0</td>
+            <td class="points-total" data-total>0</td>
+            <td>
+              <div class="quick-buttons">
+                <button class="quick-btn" data-action="exit">+10 Exit</button>
+                <button class="quick-btn" data-action="contribution">+5 Contrib</button>
+                <button class="quick-btn" data-action="streak">+5 Streak</button>
+                <button class="quick-btn undo" data-action="undo">Undo</button>
+              </div>
+            </td>
+          </tr>
+
+          <tr data-student-index="2">
+            <td class="rank" data-rank-cell>🥉 3</td>
+            <td>
+              <input class="edit-name" type="text" value="Student 3" data-name-input />
+            </td>
+            <td data-exit>0</td>
+            <td data-contribution>0</td>
+            <td data-streak>0</td>
+            <td class="points-total" data-total>0</td>
+            <td>
+              <div class="quick-buttons">
+                <button class="quick-btn" data-action="exit">+10 Exit</button>
+                <button class="quick-btn" data-action="contribution">+5 Contrib</button>
+                <button class="quick-btn" data-action="streak">+5 Streak</button>
+                <button class="quick-btn undo" data-action="undo">Undo</button>
+              </div>
+            </td>
+          </tr>
+
+          <tr data-student-index="3">
+            <td class="rank" data-rank-cell>4</td>
+            <td>
+              <input class="edit-name" type="text" value="Student 4" data-name-input />
+            </td>
+            <td data-exit>0</td>
+            <td data-contribution>0</td>
+            <td data-streak>0</td>
+            <td class="points-total" data-total>0</td>
+            <td>
+              <div class="quick-buttons">
+                <button class="quick-btn" data-action="exit">+10 Exit</button>
+                <button class="quick-btn" data-action="contribution">+5 Contrib</button>
+                <button class="quick-btn" data-action="streak">+5 Streak</button>
+                <button class="quick-btn undo" data-action="undo">Undo</button>
+              </div>
+            </td>
+          </tr>
+
+          <tr data-student-index="4">
+            <td class="rank" data-rank-cell>5</td>
+            <td>
+              <input class="edit-name" type="text" value="Student 5" data-name-input />
+            </td>
+            <td data-exit>0</td>
+            <td data-contribution>0</td>
+            <td data-streak>0</td>
+            <td class="points-total" data-total>0</td>
+            <td>
+              <div class="quick-buttons">
+                <button class="quick-btn" data-action="exit">+10 Exit</button>
+                <button class="quick-btn" data-action="contribution">+5 Contrib</button>
+                <button class="quick-btn" data-action="streak">+5 Streak</button>
+                <button class="quick-btn undo" data-action="undo">Undo</button>
+              </div>
+            </td>
+          </tr>
+
+          <tr data-student-index="5">
+            <td class="rank" data-rank-cell>6</td>
+            <td>
+              <input class="edit-name" type="text" value="Student 6" data-name-input />
+            </td>
+            <td data-exit>0</td>
+            <td data-contribution>0</td>
+            <td data-streak>0</td>
+            <td class="points-total" data-total>0</td>
+            <td>
+              <div class="quick-buttons">
+                <button class="quick-btn" data-action="exit">+10 Exit</button>
+                <button class="quick-btn" data-action="contribution">+5 Contrib</button>
+                <button class="quick-btn" data-action="streak">+5 Streak</button>
+                <button class="quick-btn undo" data-action="undo">Undo</button>
+              </div>
+            </td>
+          </tr>
+
+          <tr data-student-index="6">
+            <td class="rank" data-rank-cell>7</td>
+            <td>
+              <input class="edit-name" type="text" value="Student 7" data-name-input />
+            </td>
+            <td data-exit>0</td>
+            <td data-contribution>0</td>
+            <td data-streak>0</td>
+            <td class="points-total" data-total>0</td>
+            <td>
+              <div class="quick-buttons">
+                <button class="quick-btn" data-action="exit">+10 Exit</button>
+                <button class="quick-btn" data-action="contribution">+5 Contrib</button>
+                <button class="quick-btn" data-action="streak">+5 Streak</button>
+                <button class="quick-btn undo" data-action="undo">Undo</button>
+              </div>
+            </td>
+          </tr>
+
+          <tr data-student-index="7">
+            <td class="rank" data-rank-cell>8</td>
+            <td>
+              <input class="edit-name" type="text" value="Student 8" data-name-input />
+            </td>
+            <td data-exit>0</td>
+            <td data-contribution>0</td>
+            <td data-streak>0</td>
+            <td class="points-total" data-total>0</td>
+            <td>
+              <div class="quick-buttons">
+                <button class="quick-btn" data-action="exit">+10 Exit</button>
+                <button class="quick-btn" data-action="contribution">+5 Contrib</button>
+                <button class="quick-btn" data-action="streak">+5 Streak</button>
+                <button class="quick-btn undo" data-action="undo">Undo</button>
+              </div>
+            </td>
+          </tr>
+
+          <tr data-student-index="8">
+            <td class="rank" data-rank-cell>9</td>
+            <td>
+              <input class="edit-name" type="text" value="Student 9" data-name-input />
+            </td>
+            <td data-exit>0</td>
+            <td data-contribution>0</td>
+            <td data-streak>0</td>
+            <td class="points-total" data-total>0</td>
+            <td>
+              <div class="quick-buttons">
+                <button class="quick-btn" data-action="exit">+10 Exit</button>
+                <button class="quick-btn" data-action="contribution">+5 Contrib</button>
+                <button class="quick-btn" data-action="streak">+5 Streak</button>
+                <button class="quick-btn undo" data-action="undo">Undo</button>
+              </div>
+            </td>
+          </tr>
+
+          <tr data-student-index="9">
+            <td class="rank" data-rank-cell>10</td>
+            <td>
+              <input class="edit-name" type="text" value="Student 10" data-name-input />
+            </td>
+            <td data-exit>0</td>
+            <td data-contribution>0</td>
+            <td data-streak>0</td>
+            <td class="points-total" data-total>0</td>
+            <td>
+              <div class="quick-buttons">
+                <button class="quick-btn" data-action="exit">+10 Exit</button>
+                <button class="quick-btn" data-action="contribution">+5 Contrib</button>
+                <button class="quick-btn" data-action="streak">+5 Streak</button>
+                <button class="quick-btn undo" data-action="undo">Undo</button>
+              </div>
+            </td>
+          </tr>
+
+          <tr data-student-index="10">
+            <td class="rank" data-rank-cell>11</td>
+            <td>
+              <input class="edit-name" type="text" value="Student 11" data-name-input />
+            </td>
+            <td data-exit>0</td>
+            <td data-contribution>0</td>
+            <td data-streak>0</td>
+            <td class="points-total" data-total>0</td>
+            <td>
+              <div class="quick-buttons">
+                <button class="quick-btn" data-action="exit">+10 Exit</button>
+                <button class="quick-btn" data-action="contribution">+5 Contrib</button>
+                <button class="quick-btn" data-action="streak">+5 Streak</button>
+                <button class="quick-btn undo" data-action="undo">Undo</button>
+              </div>
+            </td>
+          </tr>
+
+          <tr data-student-index="11">
+            <td class="rank" data-rank-cell>12</td>
+            <td>
+              <input class="edit-name" type="text" value="Student 12" data-name-input />
+            </td>
+            <td data-exit>0</td>
+            <td data-contribution>0</td>
+            <td data-streak>0</td>
+            <td class="points-total" data-total>0</td>
+            <td>
+              <div class="quick-buttons">
+                <button class="quick-btn" data-action="exit">+10 Exit</button>
+                <button class="quick-btn" data-action="contribution">+5 Contrib</button>
+                <button class="quick-btn" data-action="streak">+5 Streak</button>
+                <button class="quick-btn undo" data-action="undo">Undo</button>
+              </div>
+            </td>
+          </tr>
+
+          <tr data-student-index="12">
+            <td class="rank" data-rank-cell>13</td>
+            <td>
+              <input class="edit-name" type="text" value="Student 13" data-name-input />
+            </td>
+            <td data-exit>0</td>
+            <td data-contribution>0</td>
+            <td data-streak>0</td>
+            <td class="points-total" data-total>0</td>
+            <td>
+              <div class="quick-buttons">
+                <button class="quick-btn" data-action="exit">+10 Exit</button>
+                <button class="quick-btn" data-action="contribution">+5 Contrib</button>
+                <button class="quick-btn" data-action="streak">+5 Streak</button>
+                <button class="quick-btn undo" data-action="undo">Undo</button>
+              </div>
+            </td>
+          </tr>
+
+          <tr data-student-index="13">
+            <td class="rank" data-rank-cell>14</td>
+            <td>
+              <input class="edit-name" type="text" value="Student 14" data-name-input />
+            </td>
+            <td data-exit>0</td>
+            <td data-contribution>0</td>
+            <td data-streak>0</td>
+            <td class="points-total" data-total>0</td>
+            <td>
+              <div class="quick-buttons">
+                <button class="quick-btn" data-action="exit">+10 Exit</button>
+                <button class="quick-btn" data-action="contribution">+5 Contrib</button>
+                <button class="quick-btn" data-action="streak">+5 Streak</button>
+                <button class="quick-btn undo" data-action="undo">Undo</button>
+              </div>
+            </td>
+          </tr>
+
+          <tr data-student-index="14">
+            <td class="rank" data-rank-cell>15</td>
+            <td>
+              <input class="edit-name" type="text" value="Student 15" data-name-input />
+            </td>
+            <td data-exit>0</td>
+            <td data-contribution>0</td>
+            <td data-streak>0</td>
+            <td class="points-total" data-total>0</td>
+            <td>
+              <div class="quick-buttons">
+                <button class="quick-btn" data-action="exit">+10 Exit</button>
+                <button class="quick-btn" data-action="contribution">+5 Contrib</button>
+                <button class="quick-btn" data-action="streak">+5 Streak</button>
+                <button class="quick-btn undo" data-action="undo">Undo</button>
+              </div>
+            </td>
+          </tr>
+
+          <tr data-student-index="15">
+            <td class="rank" data-rank-cell>16</td>
+            <td>
+              <input class="edit-name" type="text" value="Student 16" data-name-input />
+            </td>
+            <td data-exit>0</td>
+            <td data-contribution>0</td>
+            <td data-streak>0</td>
+            <td class="points-total" data-total>0</td>
+            <td>
+              <div class="quick-buttons">
+                <button class="quick-btn" data-action="exit">+10 Exit</button>
+                <button class="quick-btn" data-action="contribution">+5 Contrib</button>
+                <button class="quick-btn" data-action="streak">+5 Streak</button>
+                <button class="quick-btn undo" data-action="undo">Undo</button>
+              </div>
+            </td>
+          </tr>
+
+          <tr data-student-index="16">
+            <td class="rank" data-rank-cell>17</td>
+            <td>
+              <input class="edit-name" type="text" value="Student 17" data-name-input />
+            </td>
+            <td data-exit>0</td>
+            <td data-contribution>0</td>
+            <td data-streak>0</td>
+            <td class="points-total" data-total>0</td>
+            <td>
+              <div class="quick-buttons">
+                <button class="quick-btn" data-action="exit">+10 Exit</button>
+                <button class="quick-btn" data-action="contribution">+5 Contrib</button>
+                <button class="quick-btn" data-action="streak">+5 Streak</button>
+                <button class="quick-btn undo" data-action="undo">Undo</button>
+              </div>
+            </td>
+          </tr>
+
+          <tr data-student-index="17">
+            <td class="rank" data-rank-cell>18</td>
+            <td>
+              <input class="edit-name" type="text" value="Student 18" data-name-input />
+            </td>
+            <td data-exit>0</td>
+            <td data-contribution>0</td>
+            <td data-streak>0</td>
+            <td class="points-total" data-total>0</td>
+            <td>
+              <div class="quick-buttons">
+                <button class="quick-btn" data-action="exit">+10 Exit</button>
+                <button class="quick-btn" data-action="contribution">+5 Contrib</button>
+                <button class="quick-btn" data-action="streak">+5 Streak</button>
+                <button class="quick-btn undo" data-action="undo">Undo</button>
+              </div>
+            </td>
+          </tr>
+
+          <tr data-student-index="18">
+            <td class="rank" data-rank-cell>19</td>
+            <td>
+              <input class="edit-name" type="text" value="Student 19" data-name-input />
+            </td>
+            <td data-exit>0</td>
+            <td data-contribution>0</td>
+            <td data-streak>0</td>
+            <td class="points-total" data-total>0</td>
+            <td>
+              <div class="quick-buttons">
+                <button class="quick-btn" data-action="exit">+10 Exit</button>
+                <button class="quick-btn" data-action="contribution">+5 Contrib</button>
+                <button class="quick-btn" data-action="streak">+5 Streak</button>
+                <button class="quick-btn undo" data-action="undo">Undo</button>
+              </div>
+            </td>
+          </tr>
+
+          <tr data-student-index="19">
+            <td class="rank" data-rank-cell>20</td>
+            <td>
+              <input class="edit-name" type="text" value="Student 20" data-name-input />
+            </td>
+            <td data-exit>0</td>
+            <td data-contribution>0</td>
+            <td data-streak>0</td>
+            <td class="points-total" data-total>0</td>
+            <td>
+              <div class="quick-buttons">
+                <button class="quick-btn" data-action="exit">+10 Exit</button>
+                <button class="quick-btn" data-action="contribution">+5 Contrib</button>
+                <button class="quick-btn" data-action="streak">+5 Streak</button>
+                <button class="quick-btn undo" data-action="undo">Undo</button>
+              </div>
+            </td>
+          </tr>
+
+          <tr data-student-index="20">
+            <td class="rank" data-rank-cell>21</td>
+            <td>
+              <input class="edit-name" type="text" value="Student 21" data-name-input />
+            </td>
+            <td data-exit>0</td>
+            <td data-contribution>0</td>
+            <td data-streak>0</td>
+            <td class="points-total" data-total>0</td>
+            <td>
+              <div class="quick-buttons">
+                <button class="quick-btn" data-action="exit">+10 Exit</button>
+                <button class="quick-btn" data-action="contribution">+5 Contrib</button>
+                <button class="quick-btn" data-action="streak">+5 Streak</button>
+                <button class="quick-btn undo" data-action="undo">Undo</button>
+              </div>
+            </td>
+          </tr>
+
+          <tr data-student-index="21">
+            <td class="rank" data-rank-cell>22</td>
+            <td>
+              <input class="edit-name" type="text" value="Student 22" data-name-input />
+            </td>
+            <td data-exit>0</td>
+            <td data-contribution>0</td>
+            <td data-streak>0</td>
+            <td class="points-total" data-total>0</td>
+            <td>
+              <div class="quick-buttons">
+                <button class="quick-btn" data-action="exit">+10 Exit</button>
+                <button class="quick-btn" data-action="contribution">+5 Contrib</button>
+                <button class="quick-btn" data-action="streak">+5 Streak</button>
+                <button class="quick-btn undo" data-action="undo">Undo</button>
+              </div>
+            </td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="leaderboard-note">Tip: click into each name box to replace “Student 1”, “Student 2”, and so on with your class names or initials.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<script>
+// ── LEADERBOARD ──
+(function () {
+  const body = document.getElementById('leaderboard-body');
+  if (!body) return;
+
+  const STORAGE_KEY = 'year7_environment_leaderboard_v1';
+  const PASSWORD_KEY = 'year7_environment_leaderboard_unlocked';
+  const PASSWORD = 'teacher123';
+  const POINTS = { exit: 10, contribution: 5, streak: 5 };
+
+  function defaultStudents() {
+    return Array.from({ length: 22 }, (_, i) => ({
+      name: `Student ${i + 1}`,
+      exit: 0,
+      contribution: 0,
+      streak: 0,
+      history: []
+    }));
+  }
+
+  function loadData() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (!Array.isArray(saved) || saved.length !== 22) return defaultStudents();
+      return saved.map((student, i) => ({
+        name: student.name || `Student ${i + 1}`,
+        exit: Number(student.exit) || 0,
+        contribution: Number(student.contribution) || 0,
+        streak: Number(student.streak) || 0,
+        history: Array.isArray(student.history) ? student.history : []
+      }));
+    } catch (e) {
+      return defaultStudents();
+    }
+  }
+
+  let students = loadData();
+  let unlocked = localStorage.getItem(PASSWORD_KEY) === 'yes';
+
+  function saveData() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
+  }
+
+  function total(student) {
+    return student.exit + student.contribution + student.streak;
+  }
+
+  function sortStudents() {
+    students.sort((a, b) => {
+      const totalDiff = total(b) - total(a);
+      if (totalDiff !== 0) return totalDiff;
+      return a.name.localeCompare(b.name);
+    });
+  }
+
+  function rankLabel(index) {
+    if (index === 0) return '🥇 1';
+    if (index === 1) return '🥈 2';
+    if (index === 2) return '🥉 3';
+    return String(index + 1);
+  }
+
+  function updateHeroTop3() {
+    const top1 = document.getElementById('hero-top1');
+    const top2 = document.getElementById('hero-top2');
+    const top3 = document.getElementById('hero-top3');
+    if (!top1 || !top2 || !top3) return;
+
+    top1.textContent = students[0] ? `🥇 ${students[0].name}` : '🥇 -';
+    top2.textContent = students[1] ? `🥈 ${students[1].name}` : '🥈 -';
+    top3.textContent = students[2] ? `🥉 ${students[2].name}` : '🥉 -';
+  }
+
+  function setLockState() {
+    const section = document.getElementById('leaderboard');
+    const unlockBtn = document.getElementById('unlock-btn');
+    const unlockStatus = document.getElementById('unlock-status');
+
+    if (section) {
+      section.classList.toggle('locked', !unlocked);
+    }
+
+    body.querySelectorAll('.quick-btn, .edit-name').forEach((el) => {
+      el.disabled = !unlocked;
+    });
+
+    const sampleBtn = document.getElementById('randomise-sample-btn');
+    const resetBtn = document.getElementById('reset-leaderboard-btn');
+    if (sampleBtn) sampleBtn.disabled = !unlocked;
+    if (resetBtn) resetBtn.disabled = !unlocked;
+
+    if (unlockBtn) {
+      unlockBtn.textContent = unlocked ? 'Teacher Mode On' : 'Unlock Editing';
+    }
+    if (unlockStatus) {
+      unlockStatus.textContent = unlocked
+        ? 'Editing is unlocked on this device.'
+        : 'Students can view this board, but editing is locked.';
+    }
+  }
+
+  function render() {
+    sortStudents();
+    body.querySelectorAll('tr').forEach((row, i) => {
+      const student = students[i];
+      row.classList.toggle('top-rank', i < 3);
+      row.querySelector('[data-rank-cell]').textContent = rankLabel(i);
+      const nameInput = row.querySelector('[data-name-input]');
+      if (document.activeElement !== nameInput) {
+        nameInput.value = student.name;
+      }
+      row.querySelector('[data-exit]').textContent = student.exit;
+      row.querySelector('[data-contribution]').textContent = student.contribution;
+      row.querySelector('[data-streak]').textContent = student.streak;
+      row.querySelector('[data-total]').textContent = total(student);
+      row.dataset.studentIndex = i;
+    });
+    saveData();
+    setLockState();
+    updateHeroTop3();
+  }
+
+  body.addEventListener('click', function (event) {
+    const btn = event.target.closest('[data-action]');
+    if (!btn || !unlocked) return;
+    const row = btn.closest('tr');
+    const index = Number(row.dataset.studentIndex);
+    const student = students[index];
+    const action = btn.dataset.action;
+
+    if (action === 'undo') {
+      const last = student.history.pop();
+      if (!last) return;
+      student[last.type] = Math.max(0, student[last.type] - last.points);
+      render();
+      return;
+    }
+
+    const points = POINTS[action];
+    student[action] += points;
+    student.history.push({ type: action, points });
+    render();
+  });
+
+  body.addEventListener('input', function (event) {
+    const input = event.target.closest('[data-name-input]');
+    if (!input || !unlocked) return;
+    const row = input.closest('tr');
+    const index = Number(row.dataset.studentIndex);
+    students[index].name = input.value.trim() || `Student ${index + 1}`;
+    saveData();
+  });
+
+  const resetBtn = document.getElementById('reset-leaderboard-btn');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      if (!unlocked) return;
+      students = students.map((student, i) => ({
+        name: student.name || `Student ${i + 1}`,
+        exit: 0,
+        contribution: 0,
+        streak: 0,
+        history: []
+      }));
+      render();
+    });
+  }
+
+  const sampleBtn = document.getElementById('randomise-sample-btn');
+  if (sampleBtn) {
+    sampleBtn.addEventListener('click', function () {
+      if (!unlocked) return;
+      students = students.map((student, i) => ({
+        name: student.name || `Student ${i + 1}`,
+        exit: Math.floor(Math.random() * 5) * 10,
+        contribution: Math.floor(Math.random() * 6) * 5,
+        streak: Math.floor(Math.random() * 6) * 5,
+        history: []
+      }));
+      render();
+    });
+  }
+
+  const unlockBtn = document.getElementById('unlock-btn');
+  if (unlockBtn) {
+    unlockBtn.addEventListener('click', function () {
+      if (unlocked) {
+        unlocked = false;
+        localStorage.removeItem(PASSWORD_KEY);
+        setLockState();
+        return;
+      }
+
+      const entered = window.prompt('Enter teacher password');
+      if (entered === PASSWORD) {
+        unlocked = true;
+        localStorage.setItem(PASSWORD_KEY, 'yes');
+        setLockState();
+      } else if (entered !== null) {
+        window.alert('Incorrect password.');
+      }
+    });
+  }
+
+  render();
+})();
+</script>
+
+
+<script>
+// ── HOMEWORK CHECKLIST ──
+(function () {
+  const STORAGE_KEY = 'year7_homework_checklist_v1';
+  const boxes = Array.from(document.querySelectorAll('[data-hw-check]'));
+  if (!boxes.length) return;
+
+  let saved = {};
+  try {
+    saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+  } catch (e) {
+    saved = {};
+  }
+
+  function renderChecklist() {
+    boxes.forEach((box) => {
+      const checked = !!saved[box.dataset.hwCheck];
+      box.checked = checked;
+      const item = box.closest('.hw-check-item');
+      if (item) item.classList.toggle('done', checked);
+    });
+  }
+
+  boxes.forEach((box) => {
+    box.addEventListener('change', () => {
+      saved[box.dataset.hwCheck] = box.checked;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      renderChecklist();
+    });
+  });
+
+  renderChecklist();
+})();
+</script>
+
+
+<script>
+// ── STUDENT VERSION LESSON LOCK ──
+function open_lesson() { return; }
+</script>
+
+</body>
+</html>
